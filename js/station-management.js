@@ -11,6 +11,8 @@ let stations = [
         dailyGeneration: 1250.5,
         totalGeneration: 458920,
         electricityPrice: 0.65,
+        gatewayNumber: 'WG001',
+        gatewayStatus: 'online',
         devices: [
             { number: 'INV-001', type: 'inverter' },
             { number: 'INV-002', type: 'inverter' },
@@ -29,6 +31,8 @@ let stations = [
         dailyGeneration: 850.3,
         totalGeneration: 305678,
         electricityPrice: 0.60,
+        gatewayNumber: 'WG002',
+        gatewayStatus: 'offline',
         devices: [
             { number: 'INV-007', type: 'inverter' },
             { number: 'INV-008', type: 'inverter' },
@@ -166,6 +170,10 @@ function createStationRow(station) {
     const tr = document.createElement('tr');
     tr.setAttribute('data-station-id', station.id);
 
+    // 生成网关通讯状态HTML
+    const statusClass = station.gatewayStatus === 'online' ? 'status-online' : 'status-offline';
+    const statusText = station.gatewayStatus === 'online' ? '在线' : '离线';
+
     tr.innerHTML = `
         <td class="station-name">${station.name}</td>
         <td>${station.capacity} kW</td>
@@ -173,6 +181,10 @@ function createStationRow(station) {
         <td class="real-time-power">${station.realTimePower.toFixed(1)} kW</td>
         <td>${station.dailyGeneration.toFixed(1)} kW·h</td>
         <td>${station.totalGeneration.toLocaleString()} kW·h</td>
+        <td>${station.gatewayNumber || 'N/A'}</td>
+        <td>
+            <span class="status-badge ${statusClass}">${statusText}</span>
+        </td>
         <td>
             <div class="action-buttons">
                 <button class="btn-goto" title="查看详情" onclick="gotoStationDetail(${station.id})">
@@ -260,7 +272,6 @@ function editStation(stationId) {
     // 填充表单数据
     document.getElementById('stationName').value = station.name;
     document.getElementById('installedCapacity').value = station.capacity;
-    document.getElementById('electricityPrice').value = station.electricityPrice;
 
     // 填充设备列表
     const devicesList = document.getElementById('devicesList');
@@ -317,6 +328,7 @@ function addDeviceItem(deviceData = null) {
                 <select class="form-select device-type" required>
                     <option value="">请选择设备类型</option>
                     <option value="inverter" ${deviceData && deviceData.type === 'inverter' ? 'selected' : ''}>逆变器</option>
+                    <option value="gateway" ${deviceData && deviceData.type === 'gateway' ? 'selected' : ''}>网关控制器</option>
                 </select>
             </div>
         </div>
@@ -351,7 +363,6 @@ function handleFormSubmit(e) {
     // 获取表单数据
     const stationName = document.getElementById('stationName').value.trim();
     const installedCapacity = parseFloat(document.getElementById('installedCapacity').value);
-    const electricityPrice = parseFloat(document.getElementById('electricityPrice').value);
 
     // 获取设备列表
     const deviceItems = document.querySelectorAll('.device-item');
@@ -391,14 +402,15 @@ function handleFormSubmit(e) {
                 ...stations[stationIndex],
                 name: stationName,
                 capacity: installedCapacity,
-                electricityPrice: electricityPrice,
                 inverterCount: inverterCount,
                 devices: devices
             };
             alert('站点信息更新成功！');
         }
     } else {
-        // 添加模式
+        // 添加模式 - 自动生成网关编号
+        const newGatewayNumber = `WG${String(stations.length + 1).padStart(3, '0')}`;
+
         const newStation = {
             id: Date.now(), // 使用时间戳作为ID
             name: stationName,
@@ -407,7 +419,8 @@ function handleFormSubmit(e) {
             realTimePower: 0,
             dailyGeneration: 0,
             totalGeneration: 0,
-            electricityPrice: electricityPrice,
+            gatewayNumber: newGatewayNumber,
+            gatewayStatus: 'online', // 新建站点默认在线
             devices: devices
         };
 

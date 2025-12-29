@@ -242,8 +242,9 @@
                 </div>
             </div>
 
-            <!-- 第一行：光伏统计 + 气象信息 -->
+            <!-- 第一行：光伏统计 + 节能减排 + 气象信息 -->
             <div class="first-row-cards">
+                <!-- 光伏统计卡片 -->
                 <div class="dashboard-card pv-card">
                     <div class="card-header">
                         <h3 class="card-title">
@@ -291,92 +292,7 @@
                     </div>
                 </div>
 
-                <div class="dashboard-card weather-card">
-                <div class="card-header">
-                    <h3 class="card-title">
-                        <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                            <circle cx="12" cy="12" r="4"/>
-                            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
-                        </svg>
-                        气象信息
-                    </h3>
-                </div>
-                <div class="card-body">
-                    <div class="weather-stats-grid">
-                        <div class="weather-stat-item">
-                            <div class="weather-stat-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                    <rect x="3" y="3" width="7" height="9" rx="1.5" fill="#64b5f6" opacity="0.3"/>
-                                    <rect x="14" y="3" width="7" height="9" rx="1.5" fill="#64b5f6" opacity="0.3"/>
-                                    <rect x="3" y="14" width="7" height="7" rx="1.5" fill="#64b5f6" opacity="0.3"/>
-                                    <rect x="14" y="14" width="7" height="7" rx="1.5" fill="#64b5f6" opacity="0.3"/>
-                                </svg>
-                            </div>
-                            <div class="weather-stat-content">
-                                <p class="weather-stat-label">辐照度</p>
-                                <p class="weather-stat-value">579.0 <span class="weather-stat-unit">W/m2</span></p>
-                            </div>
-                        </div>
-
-                        <div class="weather-stat-item">
-                            <div class="weather-stat-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
-                                    <circle cx="11.5" cy="18.5" r="1.5" fill="currentColor"/>
-                                </svg>
-                            </div>
-                            <div class="weather-stat-content">
-                                <p class="weather-stat-label">环境温湿度</p>
-                                <p class="weather-stat-value">0.0 ℃/0.0 %</p>
-                            </div>
-                        </div>
-
-                        <div class="weather-stat-item">
-                            <div class="weather-stat-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                    <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
-                                </svg>
-                            </div>
-                            <div class="weather-stat-content">
-                                <p class="weather-stat-label">风速</p>
-                                <p class="weather-stat-value">1.5 <span class="weather-stat-unit">m/s</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            </div>
-
-            <!-- 第二行：节能减排 -->
-            <div class="second-row-cards">
-                <!-- 经济收益卡片已隐藏 -->
-                <!-- <div class="dashboard-card economic-benefit-card">
-                    <div class="card-header">
-                        <h3 class="card-title">
-                            <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-                            </svg>
-                            经济收益
-                        </h3>
-                    </div>
-                    <div class="card-body">
-                        <div class="economic-stats-grid">
-                            <div class="economic-stat-item">
-                                <p class="economic-stat-label">当日电费收益</p>
-                                <p class="economic-stat-value">0 <span class="unit">元</span></p>
-                            </div>
-                            <div class="economic-stat-item">
-                                <p class="economic-stat-label">当月电费收益</p>
-                                <p class="economic-stat-value">0 <span class="unit">元</span></p>
-                            </div>
-                            <div class="economic-stat-item">
-                                <p class="economic-stat-label">累计电费收益</p>
-                                <p class="economic-stat-value">0 <span class="unit">元</span></p>
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
-
+                <!-- 节能减排卡片 -->
                 <div class="dashboard-card social-benefit-card">
                     <div class="card-header">
                         <h3 class="card-title">
@@ -390,7 +306,7 @@
                     <div class="card-body">
                         <div class="social-benefit-stats-grid">
                             <div class="benefit-stat-item">
-                                <p class="benefit-stat-label">标煤降</p>
+                                <p class="benefit-stat-label">标准煤</p>
                                 <p class="benefit-stat-value">0.00 <span class="unit">kg</span></p>
                             </div>
                             <div class="benefit-stat-item">
@@ -400,12 +316,68 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- 气象信息卡片 -->
+                <div class="dashboard-card weather-card">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="4"/>
+                                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                            </svg>
+                            气象信息
+                        </h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="weather-stats-grid">
+                            <div class="weather-stat-item">
+                                <div class="weather-stat-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                        <rect x="3" y="3" width="7" height="9" rx="1.5" fill="#64b5f6" opacity="0.3"/>
+                                        <rect x="14" y="3" width="7" height="9" rx="1.5" fill="#64b5f6" opacity="0.3"/>
+                                        <rect x="3" y="14" width="7" height="7" rx="1.5" fill="#64b5f6" opacity="0.3"/>
+                                        <rect x="14" y="14" width="7" height="7" rx="1.5" fill="#64b5f6" opacity="0.3"/>
+                                    </svg>
+                                </div>
+                                <div class="weather-stat-content">
+                                    <p class="weather-stat-label">辐照度</p>
+                                    <p class="weather-stat-value">579.0 <span class="weather-stat-unit">W/m2</span></p>
+                                </div>
+                            </div>
+
+                            <div class="weather-stat-item">
+                                <div class="weather-stat-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>
+                                        <circle cx="11.5" cy="18.5" r="1.5" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <div class="weather-stat-content">
+                                    <p class="weather-stat-label">环境温湿度</p>
+                                    <p class="weather-stat-value">0.0 ℃/0.0 %</p>
+                                </div>
+                            </div>
+
+                            <div class="weather-stat-item">
+                                <div class="weather-stat-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+                                    </svg>
+                                </div>
+                                <div class="weather-stat-content">
+                                    <p class="weather-stat-label">风速</p>
+                                    <p class="weather-stat-value">1.5 <span class="weather-stat-unit">m/s</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <!-- 卡片三：综合收益趋势 -->
+            <!-- 卡片三：电量统计 -->
             <div class="dashboard-card comprehensive-trend-card">
                 <div class="card-header">
-                    <h3 class="card-title">收益趋势</h3>
+                    <h3 class="card-title">电量统计</h3>
                     <div class="chart-controls">
                         <div class="chart-control-group">
                             <label class="chart-control-label">站点:</label>
@@ -420,7 +392,6 @@
                                 <button class="period-btn active" data-period="day">日</button>
                                 <button class="period-btn" data-period="month">月</button>
                                 <button class="period-btn" data-period="year">年</button>
-                                <button class="period-btn" data-period="total">总</button>
                             </div>
                         </div>
                         <div class="chart-control-group">
@@ -430,11 +401,6 @@
                 </div>
                 <div class="card-body">
                     <div class="comprehensive-legend">
-                        <!-- 收益图例已隐藏 -->
-                        <!-- <div class="legend-item">
-                            <div class="legend-icon revenue"></div>
-                            <span>收益</span>
-                        </div> -->
                         <div class="legend-item">
                             <div class="legend-icon generation"></div>
                             <span>用电量</span>
@@ -445,93 +411,110 @@
                         </div>
                     </div>
                     <div class="comprehensive-chart-container">
-                        <svg class="comprehensive-chart" id="comprehensiveChart" viewBox="0 0 1200 400">
+                        <svg class="comprehensive-chart" id="comprehensiveChart" viewBox="0 0 1400 400" preserveAspectRatio="none">
                                 <!-- 网格线 -->
                                 <g class="grid">
-                                    <line x1="80" y1="50" x2="1150" y2="50" stroke="#e3f2fd" stroke-width="1"/>
-                                    <line x1="80" y1="100" x2="1150" y2="100" stroke="#e3f2fd" stroke-width="1"/>
-                                    <line x1="80" y1="150" x2="1150" y2="150" stroke="#e3f2fd" stroke-width="1"/>
-                                    <line x1="80" y1="200" x2="1150" y2="200" stroke="#e3f2fd" stroke-width="1"/>
-                                    <line x1="80" y1="250" x2="1150" y2="250" stroke="#e3f2fd" stroke-width="1"/>
-                                    <line x1="80" y1="300" x2="1150" y2="300" stroke="#e3f2fd" stroke-width="1"/>
-                                    <line x1="80" y1="350" x2="1150" y2="350" stroke="#e3f2fd" stroke-width="1"/>
+                                    <line x1="60" y1="50" x2="1350" y2="50" stroke="#e3f2fd" stroke-width="1"/>
+                                    <line x1="60" y1="100" x2="1350" y2="100" stroke="#e3f2fd" stroke-width="1"/>
+                                    <line x1="60" y1="150" x2="1350" y2="150" stroke="#e3f2fd" stroke-width="1"/>
+                                    <line x1="60" y1="200" x2="1350" y2="200" stroke="#e3f2fd" stroke-width="1"/>
+                                    <line x1="60" y1="250" x2="1350" y2="250" stroke="#e3f2fd" stroke-width="1"/>
+                                    <line x1="60" y1="300" x2="1350" y2="300" stroke="#e3f2fd" stroke-width="1"/>
+                                    <line x1="60" y1="350" x2="1350" y2="350" stroke="#e3f2fd" stroke-width="1"/>
                                 </g>
 
                                 <!-- 坐标轴 -->
-                                <line x1="80" y1="350" x2="1150" y2="350" stroke="#78909c" stroke-width="2"/>
-                                <line x1="80" y1="50" x2="80" y2="350" stroke="#78909c" stroke-width="2"/>
-                                <line x1="1150" y1="50" x2="1150" y2="350" stroke="#78909c" stroke-width="2"/>
+                                <line x1="60" y1="350" x2="1350" y2="350" stroke="#78909c" stroke-width="2"/>
+                                <line x1="60" y1="50" x2="60" y2="350" stroke="#78909c" stroke-width="2"/>
 
                                 <!-- Y轴左侧标签(电量kWh) -->
-                                <text x="10" y="55" font-size="11" fill="#78909c" text-anchor="start">450</text>
-                                <text x="10" y="105" font-size="11" fill="#78909c" text-anchor="start">400</text>
-                                <text x="10" y="155" font-size="11" fill="#78909c" text-anchor="start">300</text>
-                                <text x="10" y="205" font-size="11" fill="#78909c" text-anchor="start">200</text>
-                                <text x="10" y="255" font-size="11" fill="#78909c" text-anchor="start">100</text>
-                                <text x="10" y="305" font-size="11" fill="#78909c" text-anchor="start">50</text>
-                                <text x="10" y="355" font-size="11" fill="#78909c" text-anchor="start">0</text>
+                                <text x="5" y="55" font-size="11" fill="#78909c" text-anchor="start">500</text>
+                                <text x="5" y="105" font-size="11" fill="#78909c" text-anchor="start">400</text>
+                                <text x="5" y="155" font-size="11" fill="#78909c" text-anchor="start">300</text>
+                                <text x="5" y="205" font-size="11" fill="#78909c" text-anchor="start">200</text>
+                                <text x="5" y="255" font-size="11" fill="#78909c" text-anchor="start">100</text>
+                                <text x="5" y="305" font-size="11" fill="#78909c" text-anchor="start">50</text>
+                                <text x="5" y="355" font-size="11" fill="#78909c" text-anchor="start">0</text>
 
-                                <!-- Y轴右侧标签(收益元) -->
-                                <text x="1190" y="55" font-size="11" fill="#78909c" text-anchor="end">200</text>
-                                <text x="1190" y="105" font-size="11" fill="#78909c" text-anchor="end">150</text>
-                                <text x="1190" y="155" font-size="11" fill="#78909c" text-anchor="end">100</text>
-                                <text x="1190" y="205" font-size="11" fill="#78909c" text-anchor="end">50</text>
-                                <text x="1190" y="255" font-size="11" fill="#78909c" text-anchor="end">0</text>
-                                <text x="1190" y="305" font-size="11" fill="#78909c" text-anchor="end">-50</text>
-                                <text x="1190" y="355" font-size="11" fill="#78909c" text-anchor="end">-100</text>
+                                <!-- Y轴单位标签 -->
+                                <text x="5" y="35" font-size="11" fill="#78909c" text-anchor="start" font-weight="600">kWh</text>
 
-                                <!-- X轴时间标签 -->
-                                <text x="80" y="375" font-size="11" fill="#78909c" text-anchor="middle">00:00</text>
-                                <text x="250" y="375" font-size="11" fill="#78909c" text-anchor="middle">02:00</text>
-                                <text x="420" y="375" font-size="11" fill="#78909c" text-anchor="middle">04:00</text>
-                                <text x="590" y="375" font-size="11" fill="#78909c" text-anchor="middle">06:00</text>
-                                <text x="760" y="375" font-size="11" fill="#78909c" text-anchor="middle">08:00</text>
-                                <text x="930" y="375" font-size="11" fill="#78909c" text-anchor="middle">12:00</text>
-                                <text x="1050" y="375" font-size="11" fill="#78909c" text-anchor="middle">16:00</text>
-                                <text x="1150" y="375" font-size="11" fill="#78909c" text-anchor="middle">20:00</text>
+                                <!-- X轴时间标签 (24小时,每2小时一个标签) -->
+                                <text x="87" y="375" font-size="10" fill="#78909c" text-anchor="middle">00:00</text>
+                                <text x="195" y="375" font-size="10" fill="#78909c" text-anchor="middle">02:00</text>
+                                <text x="303" y="375" font-size="10" fill="#78909c" text-anchor="middle">04:00</text>
+                                <text x="411" y="375" font-size="10" fill="#78909c" text-anchor="middle">06:00</text>
+                                <text x="519" y="375" font-size="10" fill="#78909c" text-anchor="middle">08:00</text>
+                                <text x="627" y="375" font-size="10" fill="#78909c" text-anchor="middle">10:00</text>
+                                <text x="735" y="375" font-size="10" fill="#78909c" text-anchor="middle">12:00</text>
+                                <text x="843" y="375" font-size="10" fill="#78909c" text-anchor="middle">14:00</text>
+                                <text x="951" y="375" font-size="10" fill="#78909c" text-anchor="middle">16:00</text>
+                                <text x="1059" y="375" font-size="10" fill="#78909c" text-anchor="middle">18:00</text>
+                                <text x="1167" y="375" font-size="10" fill="#78909c" text-anchor="middle">20:00</text>
+                                <text x="1275" y="375" font-size="10" fill="#78909c" text-anchor="middle">22:00</text>
 
-                                <!-- 收益柱状图已隐藏 -->
-                                <!-- <rect x="85" y="200" width="40" height="150" fill="#ef5350" opacity="0.8"/>
-                                <rect x="255" y="200" width="40" height="150" fill="#ef5350" opacity="0.8"/>
-                                <rect x="425" y="200" width="40" height="150" fill="#ef5350" opacity="0.8"/>
-                                <rect x="595" y="230" width="40" height="120" fill="#ef5350" opacity="0.8"/> -->
+                                <!-- 柱状图 - 用电量(淡蓝色) 和 发电量(橙色) 并排 -->
+                                <!-- 00:00-00:30 -->
+                                <rect x="70" y="340" width="10" height="10" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="82" y="345" width="10" height="5" fill="#ffa726" opacity="0.8"/>
 
-                                <!-- 充电量折线(淡蓝色) -->
-                                <polyline points="105,100 275,75 445,90 615,180 785,250 955,280 1075,260 1170,350"
-                                    fill="none" stroke="#42a5f5" stroke-width="3" />
-                                <circle cx="105" cy="100" r="4" fill="#42a5f5"/>
-                                <circle cx="275" cy="75" r="4" fill="#42a5f5"/>
-                                <circle cx="445" cy="90" r="4" fill="#42a5f5"/>
-                                <circle cx="615" cy="180" r="4" fill="#42a5f5"/>
-                                <circle cx="785" cy="250" r="4" fill="#42a5f5"/>
-                                <circle cx="955" cy="280" r="4" fill="#42a5f5"/>
-                                <circle cx="1075" cy="260" r="4" fill="#42a5f5"/>
-                                <circle cx="1170" cy="350" r="4" fill="#42a5f5"/>
+                                <!-- 00:30-01:00 -->
+                                <rect x="97" y="338" width="10" height="12" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="109" y="343" width="10" height="7" fill="#ffa726" opacity="0.8"/>
 
-                                <!-- 放电量折线(橙色) -->
-                                <polyline points="105,350 275,350 445,350 615,325 785,280 955,200 1075,100 1170,130"
-                                    fill="none" stroke="#ffa726" stroke-width="3"/>
-                                <circle cx="105" cy="350" r="4" fill="#ffa726"/>
-                                <circle cx="275" cy="350" r="4" fill="#ffa726"/>
-                                <circle cx="445" cy="350" r="4" fill="#ffa726"/>
-                                <circle cx="615" cy="325" r="4" fill="#ffa726"/>
-                                <circle cx="785" cy="280" r="4" fill="#ffa726"/>
-                                <circle cx="955" cy="200" r="4" fill="#ffa726"/>
-                                <circle cx="1075" cy="100" r="4" fill="#ffa726"/>
-                                <circle cx="1170" cy="130" r="4" fill="#ffa726"/>
+                                <!-- 01:00-01:30 -->
+                                <rect x="124" y="335" width="10" height="15" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="136" y="340" width="10" height="10" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 01:30-02:00 -->
+                                <rect x="151" y="332" width="10" height="18" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="163" y="338" width="10" height="12" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 02:00-02:30 -->
+                                <rect x="178" y="330" width="10" height="20" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="190" y="335" width="10" height="15" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 02:30-03:00 -->
+                                <rect x="205" y="328" width="10" height="22" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="217" y="333" width="10" height="17" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 继续添加更多时间段的柱状图... 06:00-18:00 的数据较高 -->
+                                <!-- 06:00-06:30 -->
+                                <rect x="394" y="250" width="10" height="100" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="406" y="280" width="10" height="70" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 08:00-08:30 -->
+                                <rect x="502" y="200" width="10" height="150" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="514" y="230" width="10" height="120" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 10:00-10:30 -->
+                                <rect x="610" y="150" width="10" height="200" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="622" y="180" width="10" height="170" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 12:00-12:30 (峰值) -->
+                                <rect x="718" y="100" width="10" height="250" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="730" y="130" width="10" height="220" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 14:00-14:30 -->
+                                <rect x="826" y="160" width="10" height="190" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="838" y="190" width="10" height="160" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 16:00-16:30 -->
+                                <rect x="934" y="220" width="10" height="130" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="946" y="250" width="10" height="100" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 18:00-18:30 -->
+                                <rect x="1042" y="290" width="10" height="60" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="1054" y="310" width="10" height="40" fill="#ffa726" opacity="0.8"/>
+
+                                <!-- 20:00-20:30 -->
+                                <rect x="1150" y="330" width="10" height="20" fill="#42a5f5" opacity="0.8"/>
+                                <rect x="1162" y="340" width="10" height="10" fill="#ffa726" opacity="0.8"/>
                             </svg>
 
                             <!-- 悬停提示框 -->
                             <div class="chart-tooltip" id="chartTooltip">
                                 <div class="tooltip-time">08:00</div>
-                                <!-- 收益提示已隐藏 -->
-                                <!-- <div class="tooltip-row">
-                                    <span class="tooltip-label">
-                                        <span class="tooltip-dot revenue"></span>
-                                        收益
-                                    </span>
-                                    <span class="tooltip-value">¥18</span>
-                                </div> -->
                                 <div class="tooltip-row">
                                     <span class="tooltip-label">
                                         <span class="tooltip-dot generation"></span>

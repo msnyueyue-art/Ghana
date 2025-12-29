@@ -108,12 +108,25 @@
     color: #1976d2;
 }
 
-/* ==================== 第一行：光伏统计 + 气象信息 ==================== */
+/* ==================== 第一行：光伏统计 + 节能减排 + 气象信息 ==================== */
 .first-row-cards {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1.5fr 0.8fr 1.2fr;
     gap: 20px;
     margin-bottom: 20px;
+    align-items: stretch;
+}
+
+.first-row-cards > .dashboard-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.first-row-cards > .dashboard-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
 }
 
 /* 光伏卡片 */
@@ -216,8 +229,8 @@
 }
 
 .social-benefit-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex;
+    flex-direction: column;
     gap: 20px;
 }
 
@@ -259,40 +272,42 @@
 }
 
 .weather-stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    justify-content: space-between;
 }
 
 .weather-stat-item {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 20px;
+    padding: 12px 8px;
     background: #f5f9fc;
     border-radius: 10px;
     transition: all 0.3s ease;
+    flex: 1;
 }
 
 .weather-stat-item:hover {
     background: #e3f2fd;
-    transform: translateY(-4px);
+    transform: translateY(-2px);
 }
 
 .weather-stat-icon {
-    width: 80px;
-    height: 80px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
     background: linear-gradient(135deg, #ffa726 0%, #ff9800 100%);
 }
 
 .weather-stat-icon svg {
-    width: 40px;
-    height: 40px;
+    width: 24px;
+    height: 24px;
     stroke-width: 2;
     color: white;
 }
@@ -315,22 +330,23 @@
 }
 
 .weather-stat-label {
-    font-size: 13px;
+    font-size: 11px;
     color: #78909c;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
+    white-space: nowrap;
 }
 
 .weather-stat-value {
-    font-size: 24px;
+    font-size: 16px;
     font-weight: 700;
     color: #37474f;
 }
 
 .weather-stat-unit {
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 400;
     color: #78909c;
-    margin-left: 4px;
+    margin-left: 2px;
 }
 
 /* ==================== 卡片三：趋势图表 ==================== */
@@ -420,23 +436,11 @@
         grid-template-columns: 1fr;
     }
 
-    .second-row-cards {
-        grid-template-columns: 1fr;
-    }
-
     .pv-stats-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .economic-stats-grid {
-        grid-template-columns: 1fr;
-    }
-
     .trend-cards-row {
-        grid-template-columns: 1fr;
-    }
-
-    .weather-stats-grid {
         grid-template-columns: 1fr;
     }
 }
@@ -482,24 +486,6 @@
         font-size: 24px;
     }
 
-    .economic-stats-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
-    .economic-stat-item {
-        padding: 16px;
-    }
-
-    .economic-stat-value {
-        font-size: 28px;
-    }
-
-    .social-benefit-stats-grid {
-        grid-template-columns: 1fr;
-        gap: 12px;
-    }
-
     .benefit-stat-item {
         padding: 16px;
     }
@@ -509,7 +495,7 @@
     }
 
     .weather-stats-grid {
-        grid-template-columns: 1fr;
+        flex-direction: column;
         gap: 12px;
     }
 
@@ -525,6 +511,10 @@
     .weather-stat-icon svg {
         width: 32px;
         height: 32px;
+    }
+
+    .weather-stat-label {
+        font-size: 13px;
     }
 
     .weather-stat-value {
@@ -666,11 +656,13 @@
     width: 100%;
     position: relative;
     min-height: 400px;
+    overflow: hidden;
 }
 
 .comprehensive-chart {
     width: 100%;
     height: 400px;
+    display: block;
 }
 
 /* 悬停提示框 */

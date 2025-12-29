@@ -131,20 +131,20 @@
     stroke-width: 5;
 }
 
-/* 电流动画 */
+/* 电流动画 - 已禁用流动效果 */
 .power-flow {
     stroke-dasharray: 10, 5;
-    animation: flowAnimation 2s linear infinite;
+    /* animation: flowAnimation 2s linear infinite; */
 }
 
-@keyframes flowAnimation {
+/* @keyframes flowAnimation {
     0% {
         stroke-dashoffset: 0;
     }
     100% {
         stroke-dashoffset: 15;
     }
-}
+} */
 
 /* 逆变器背景 */
 .inverter-bg {

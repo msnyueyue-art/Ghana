@@ -325,31 +325,70 @@ function initComprehensiveTrendChart() {
 function initChartTooltip(chart, tooltip) {
     const chartContainer = chart.closest('.comprehensive-chart-container');
 
-    // 模拟数据点
+    // 柱状图数据点 - 对应每个时间段
     const dataPoints = [
-        { x: 105, y: 100, time: '00:00', revenue: 18, generation: 155, consumption: 65 },
-        { x: 275, y: 75, time: '02:00', revenue: 18, generation: 180, consumption: 65 },
-        { x: 445, y: 90, time: '04:00', revenue: 18, generation: 165, consumption: 65 },
-        { x: 615, y: 180, time: '06:00', revenue: 12, generation: 95, consumption: 90 },
-        { x: 785, y: 250, time: '08:00', revenue: 0, generation: 45, consumption: 95 },
-        { x: 955, y: 280, time: '12:00', revenue: 0, generation: 30, consumption: 155 },
-        { x: 1075, y: 260, time: '16:00', revenue: 0, generation: 40, consumption: 175 },
-        { x: 1170, y: 350, time: '20:00', revenue: 0, generation: 0, consumption: 130 }
+        { x: 76, time: '00:00', consumption: 10, generation: 5 },
+        { x: 103, time: '00:30', consumption: 12, generation: 7 },
+        { x: 130, time: '01:00', consumption: 15, generation: 10 },
+        { x: 157, time: '01:30', consumption: 18, generation: 12 },
+        { x: 184, time: '02:00', consumption: 20, generation: 15 },
+        { x: 211, time: '02:30', consumption: 22, generation: 17 },
+        { x: 238, time: '03:00', consumption: 25, generation: 20 },
+        { x: 265, time: '03:30', consumption: 28, generation: 22 },
+        { x: 292, time: '04:00', consumption: 32, generation: 25 },
+        { x: 319, time: '04:30', consumption: 38, generation: 30 },
+        { x: 346, time: '05:00', consumption: 50, generation: 40 },
+        { x: 373, time: '05:30', consumption: 75, generation: 55 },
+        { x: 400, time: '06:00', consumption: 100, generation: 70 },
+        { x: 427, time: '06:30', consumption: 120, generation: 85 },
+        { x: 454, time: '07:00', consumption: 135, generation: 100 },
+        { x: 481, time: '07:30', consumption: 145, generation: 110 },
+        { x: 508, time: '08:00', consumption: 150, generation: 120 },
+        { x: 535, time: '08:30', consumption: 160, generation: 135 },
+        { x: 562, time: '09:00', consumption: 175, generation: 150 },
+        { x: 589, time: '09:30', consumption: 190, generation: 165 },
+        { x: 616, time: '10:00', consumption: 200, generation: 170 },
+        { x: 643, time: '10:30', consumption: 215, generation: 180 },
+        { x: 670, time: '11:00', consumption: 235, generation: 200 },
+        { x: 697, time: '11:30', consumption: 245, generation: 210 },
+        { x: 724, time: '12:00', consumption: 250, generation: 220 },
+        { x: 751, time: '12:30', consumption: 245, generation: 215 },
+        { x: 778, time: '13:00', consumption: 235, generation: 205 },
+        { x: 805, time: '13:30', consumption: 220, generation: 190 },
+        { x: 832, time: '14:00', consumption: 190, generation: 160 },
+        { x: 859, time: '14:30', consumption: 175, generation: 145 },
+        { x: 886, time: '15:00', consumption: 155, generation: 125 },
+        { x: 913, time: '15:30', consumption: 140, generation: 110 },
+        { x: 940, time: '16:00', consumption: 130, generation: 100 },
+        { x: 967, time: '16:30', consumption: 115, generation: 85 },
+        { x: 994, time: '17:00', consumption: 95, generation: 70 },
+        { x: 1021, time: '17:30', consumption: 75, generation: 55 },
+        { x: 1048, time: '18:00', consumption: 60, generation: 40 },
+        { x: 1075, time: '18:30', consumption: 48, generation: 32 },
+        { x: 1102, time: '19:00', consumption: 38, generation: 25 },
+        { x: 1129, time: '19:30', consumption: 30, generation: 20 },
+        { x: 1156, time: '20:00', consumption: 20, generation: 10 },
+        { x: 1183, time: '20:30', consumption: 18, generation: 8 },
+        { x: 1210, time: '21:00', consumption: 15, generation: 6 },
+        { x: 1237, time: '21:30', consumption: 12, generation: 5 },
+        { x: 1264, time: '22:00', consumption: 10, generation: 4 },
+        { x: 1291, time: '22:30', consumption: 8, generation: 3 },
+        { x: 1318, time: '23:00', consumption: 6, generation: 2 },
+        { x: 1345, time: '23:30', consumption: 5, generation: 2 }
     ];
 
     // 监听鼠标移动
     chart.addEventListener('mousemove', (e) => {
         const rect = chart.getBoundingClientRect();
-        const svgX = (e.clientX - rect.left) / rect.width * 1200;
-        const svgY = (e.clientY - rect.top) / rect.height * 400;
+        const svgX = (e.clientX - rect.left) / rect.width * 1400;
 
-        // 查找最近的数据点
+        // 查找最近的数据点（基于X坐标）
         let closestPoint = null;
         let minDistance = Infinity;
 
         dataPoints.forEach(point => {
-            const distance = Math.sqrt(Math.pow(svgX - point.x, 2) + Math.pow(svgY - point.y, 2));
-            if (distance < minDistance && distance < 50) {
+            const distance = Math.abs(svgX - point.x);
+            if (distance < minDistance && distance < 20) {
                 minDistance = distance;
                 closestPoint = point;
             }
@@ -362,9 +401,8 @@ function initChartTooltip(chart, tooltip) {
             // 更新提示框内容
             tooltip.querySelector('.tooltip-time').textContent = closestPoint.time;
             const rows = tooltip.querySelectorAll('.tooltip-row');
-            rows[0].querySelector('.tooltip-value').textContent = `¥${closestPoint.revenue}`;
+            rows[0].querySelector('.tooltip-value').textContent = `${closestPoint.consumption} kWh`;
             rows[1].querySelector('.tooltip-value').textContent = `${closestPoint.generation} kWh`;
-            rows[2].querySelector('.tooltip-value').textContent = `${closestPoint.consumption} kWh`;
 
             // 定位提示框
             tooltip.style.left = `${e.clientX - chartContainer.getBoundingClientRect().left + 15}px`;

@@ -392,6 +392,16 @@
     color: #f44336;
 }
 
+.status-badge.running {
+    background: #e0f2f1;
+    color: #26a69a;
+}
+
+.status-badge.error {
+    background: #fff3e0;
+    color: #ffa726;
+}
+
 .status-indicator {
     width: 6px;
     height: 6px;

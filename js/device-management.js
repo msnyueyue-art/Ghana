@@ -9,7 +9,8 @@ let devices = [
         realTimePower: 125.5,
         station: '光伏电站A',
         stationId: 1,
-        status: 'online'
+        status: 'online',
+        runningStatus: 'running'
     },
     {
         id: 2,
@@ -18,7 +19,8 @@ let devices = [
         realTimePower: 89.3,
         station: '光伏电站A',
         stationId: 1,
-        status: 'online'
+        status: 'online',
+        runningStatus: 'error'
     },
     {
         id: 3,
@@ -27,7 +29,8 @@ let devices = [
         realTimePower: 112.4,
         station: '光伏电站A',
         stationId: 1,
-        status: 'online'
+        status: 'online',
+        runningStatus: 'running'
     },
     {
         id: 4,
@@ -36,7 +39,8 @@ let devices = [
         realTimePower: 78.2,
         station: '光伏电站B',
         stationId: 2,
-        status: 'online'
+        status: 'online',
+        runningStatus: 'running'
     },
     {
         id: 5,
@@ -45,7 +49,8 @@ let devices = [
         realTimePower: 0,
         station: '光伏电站B',
         stationId: 2,
-        status: 'offline'
+        status: 'offline',
+        runningStatus: 'error'
     },
     {
         id: 6,
@@ -54,7 +59,8 @@ let devices = [
         realTimePower: 45.6,
         station: '光伏电站C',
         stationId: 3,
-        status: 'online'
+        status: 'online',
+        runningStatus: 'running'
     }
 ];
 
@@ -372,6 +378,10 @@ function createDeviceRow(device) {
     const statusClass = device.status === 'online' ? 'online' : 'offline';
     const statusText = device.status === 'online' ? '在线' : '离线';
 
+    // 运行状态显示
+    const runningStatusClass = device.runningStatus === 'running' ? 'running' : 'error';
+    const runningStatusText = device.runningStatus === 'running' ? '运行中' : '运行异常';
+
     tr.innerHTML = `
         <td class="device-number">${device.number}</td>
         <td class="device-model">${device.name}</td>
@@ -381,6 +391,11 @@ function createDeviceRow(device) {
             <span class="status-badge ${statusClass}">
                 <span class="status-indicator"></span>
                 ${statusText}
+            </span>
+        </td>
+        <td>
+            <span class="status-badge ${runningStatusClass}">
+                ${runningStatusText}
             </span>
         </td>
         <td>

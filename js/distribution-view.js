@@ -18,6 +18,7 @@ const deviceData = {
         busVoltage: 578.3,
         busCurrent: 5.8,
         activePower: 8.69,
+        powerFactor: 0.97,
         frequency: 50.02,
         status: 'online'
     },
@@ -31,6 +32,7 @@ const deviceData = {
         busVoltage: 620.6,
         busCurrent: 6.7,
         activePower: 8.31,
+        powerFactor: 0.97,
         frequency: 50.05,
         status: 'online'
     },
@@ -143,6 +145,15 @@ function updateAllData() {
     updateTotalPower();
 }
 
+// ==================== 格式化数字显示 ====================
+function formatNumber(value) {
+    // 如果是整数,显示整数;如果有小数,保留1位小数
+    if (Number.isInteger(value)) {
+        return value.toString();
+    }
+    return value.toFixed(1);
+}
+
 // ==================== 更新气象数据 ====================
 function updateWeatherData() {
     const irradianceEl = document.getElementById('irradiance');
@@ -151,25 +162,25 @@ function updateWeatherData() {
     const humidityEl = document.getElementById('humidity');
 
     if (irradianceEl) {
-        irradianceEl.textContent = `${deviceData.weather.irradiance}W/m2`;
+        irradianceEl.textContent = `${formatNumber(deviceData.weather.irradiance)}W/m2`;
         irradianceEl.classList.add('updating');
         setTimeout(() => irradianceEl.classList.remove('updating'), 600);
     }
 
     if (windSpeedEl) {
-        windSpeedEl.textContent = `${deviceData.weather.windSpeed}m/s`;
+        windSpeedEl.textContent = `${formatNumber(deviceData.weather.windSpeed)}m/s`;
         windSpeedEl.classList.add('updating');
         setTimeout(() => windSpeedEl.classList.remove('updating'), 600);
     }
 
     if (temperatureEl) {
-        temperatureEl.textContent = `${deviceData.weather.temperature}°C`;
+        temperatureEl.textContent = `${formatNumber(deviceData.weather.temperature)}°C`;
         temperatureEl.classList.add('updating');
         setTimeout(() => temperatureEl.classList.remove('updating'), 600);
     }
 
     if (humidityEl) {
-        humidityEl.textContent = `${deviceData.weather.humidity}%`;
+        humidityEl.textContent = `${formatNumber(deviceData.weather.humidity)}%`;
         humidityEl.classList.add('updating');
         setTimeout(() => humidityEl.classList.remove('updating'), 600);
     }
@@ -180,23 +191,23 @@ function updateInverter1Data() {
     const inv = deviceData.inverter1;
 
     // 更新三相电压
-    updateElementText('inv1VoltageA', `${inv.voltageA}V`);
-    updateElementText('inv1VoltageB', `${inv.voltageB}V`);
-    updateElementText('inv1VoltageC', `${inv.voltageC}V`);
+    updateElementText('inv1VoltageA', `${formatNumber(inv.voltageA)}V`);
+    updateElementText('inv1VoltageB', `${formatNumber(inv.voltageB)}V`);
+    updateElementText('inv1VoltageC', `${formatNumber(inv.voltageC)}V`);
 
     // 更新三相电流
-    updateElementText('inv1CurrentA', `${inv.currentA}A`);
-    updateElementText('inv1CurrentB', `${inv.currentB}A`);
-    updateElementText('inv1CurrentC', `${inv.currentC}A`);
+    updateElementText('inv1CurrentA', `${formatNumber(inv.currentA)}A`);
+    updateElementText('inv1CurrentB', `${formatNumber(inv.currentB)}A`);
+    updateElementText('inv1CurrentC', `${formatNumber(inv.currentC)}A`);
 
     // 更新总线数据
-    updateElementText('inv1BusVoltage', `${inv.busVoltage}V`);
-    updateElementText('inv1BusCurrent', `${inv.busCurrent}A`);
+    updateElementText('inv1BusVoltage', `${formatNumber(inv.busVoltage)}V`);
+    updateElementText('inv1BusCurrent', `${formatNumber(inv.busCurrent)}A`);
 
     // 更新功率数据
-    updateElementText('inv1ActivePower', `${inv.activePower}kW`);
-    updateElementText('inv1PowerFactor', inv.powerFactor || '--');
-    updateElementText('inv1Frequency', `${inv.frequency}Hz`);
+    updateElementText('inv1ActivePower', `${formatNumber(inv.activePower)}kW`);
+    updateElementText('inv1PowerFactor', inv.powerFactor ? formatNumber(inv.powerFactor) : '--');
+    updateElementText('inv1Frequency', `${formatNumber(inv.frequency)}Hz`);
 
     // 更新逆变器状态
     updateInverterStatus('inverter1', inv.status);
@@ -207,23 +218,23 @@ function updateInverter2Data() {
     const inv = deviceData.inverter2;
 
     // 更新三相电压
-    updateElementText('inv2VoltageA', `${inv.voltageA}V`);
-    updateElementText('inv2VoltageB', `${inv.voltageB}V`);
-    updateElementText('inv2VoltageC', `${inv.voltageC}V`);
+    updateElementText('inv2VoltageA', `${formatNumber(inv.voltageA)}V`);
+    updateElementText('inv2VoltageB', `${formatNumber(inv.voltageB)}V`);
+    updateElementText('inv2VoltageC', `${formatNumber(inv.voltageC)}V`);
 
     // 更新三相电流
-    updateElementText('inv2CurrentA', `${inv.currentA}A`);
-    updateElementText('inv2CurrentB', `${inv.currentB}A`);
-    updateElementText('inv2CurrentC', `${inv.currentC}A`);
+    updateElementText('inv2CurrentA', `${formatNumber(inv.currentA)}A`);
+    updateElementText('inv2CurrentB', `${formatNumber(inv.currentB)}A`);
+    updateElementText('inv2CurrentC', `${formatNumber(inv.currentC)}A`);
 
     // 更新总线数据
-    updateElementText('inv2BusVoltage', `${inv.busVoltage}V`);
-    updateElementText('inv2BusCurrent', `${inv.busCurrent}A`);
+    updateElementText('inv2BusVoltage', `${formatNumber(inv.busVoltage)}V`);
+    updateElementText('inv2BusCurrent', `${formatNumber(inv.busCurrent)}A`);
 
     // 更新功率数据
-    updateElementText('inv2ActivePower', `${inv.activePower}kW`);
-    updateElementText('inv2PowerFactor', inv.powerFactor || '--');
-    updateElementText('inv2Frequency', `${inv.frequency}Hz`);
+    updateElementText('inv2ActivePower', `${formatNumber(inv.activePower)}kW`);
+    updateElementText('inv2PowerFactor', inv.powerFactor ? formatNumber(inv.powerFactor) : '--');
+    updateElementText('inv2Frequency', `${formatNumber(inv.frequency)}Hz`);
 
     // 更新逆变器状态
     updateInverterStatus('inverter2', inv.status);
@@ -234,7 +245,7 @@ function updateStringData() {
     deviceData.strings.forEach((string, index) => {
         const stringPowerEl = document.getElementById(`string${index + 1}TotalPower`);
         if (stringPowerEl) {
-            stringPowerEl.textContent = `发电功率${string.totalPower}kWp`;
+            stringPowerEl.textContent = `发电功率${formatNumber(string.totalPower)}kWp`;
             stringPowerEl.classList.add('updating');
             setTimeout(() => stringPowerEl.classList.remove('updating'), 600);
         }
@@ -255,11 +266,11 @@ function updateStringData() {
 function updateTotalPower() {
     // 左侧总功率 (组串1 + 组串2)
     const leftTotal = deviceData.strings[0].totalPower + deviceData.strings[1].totalPower;
-    updateElementText('leftTotalPower', `${leftTotal}kWp`);
+    updateElementText('leftTotalPower', `${formatNumber(leftTotal)}kWp`);
 
     // 右侧总功率 (组串3 + 组串4)
     const rightTotal = deviceData.strings[2].totalPower + deviceData.strings[3].totalPower;
-    updateElementText('rightTotalPower', `${rightTotal}kWp`);
+    updateElementText('rightTotalPower', `${formatNumber(rightTotal)}kWp`);
 
     // 电网并网功率
     const gridPower = deviceData.inverter1.activePower + deviceData.inverter2.activePower;
