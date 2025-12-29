@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>光伏电站管理系统 - 登录</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+    <!-- 语言切换按钮 -->
+    <button class="language-toggle" id="languageToggle">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <span id="languageText">中文</span>
+    </button>
+
+    <div class="login-container">
+        <!-- 左侧装饰区域 -->
+        <div class="login-decoration">
+            <div class="decoration-content">
+                <img src="images/logo.png" alt="AlwaysControl Technology" class="logo-large">
+                <h1 class="system-title" data-en="PV Power Station Management System" data-zh="光伏电站管理系统">PV Power Station Management System</h1>
+                <p class="system-subtitle" data-en="Photovoltaic Energy Management Platform" data-zh="光伏能源管理平台">Photovoltaic Energy Management Platform</p>
+            </div>
+        </div>
+
+        <!-- 右侧登录表单 -->
+        <div class="login-form-wrapper">
+            <div class="login-form-container">
+                <div class="form-header">
+                    <img src="images/logo.png" alt="Logo" class="logo-small">
+                    <h2 data-en="Welcome Login" data-zh="欢迎登录">Welcome Login</h2>
+                    <p class="form-subtitle" data-en="Please enter your account information" data-zh="请输入您的账户信息">Please enter your account information</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="email">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                                <polyline points="22,6 12,13 2,6"/>
+                            </svg>
+                        </label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Please enter your email"
+                            data-placeholder-en="Please enter your email"
+                            data-placeholder-zh="请输入邮箱地址"
+                            autocomplete="email"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                            </svg>
+                        </label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Please enter your password"
+                            data-placeholder-en="Please enter your password"
+                            data-placeholder-zh="请输入密码"
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="toggle-password" id="togglePassword">
+                            <svg class="eye-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe" name="rememberMe">
+                            <span data-en="Remember me" data-zh="记住我">Remember me</span>
+                        </label>
+                        <a href="#" class="forgot-password" data-en="Forgot password?" data-zh="忘记密码？">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-login" id="btnLogin">
+                        <span class="btn-text" data-en="Login" data-zh="登录">Login</span>
+                        <span class="btn-loading" style="display: none;">
+                            <svg class="spinner" viewBox="0 0 50 50">
+                                <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                            </svg>
+                            <span data-en="Logging in..." data-zh="登录中...">Logging in...</span>
+                        </span>
+                    </button>
+
+                    <div class="error-message" id="errorMessage" style="display: none;">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                        </svg>
+                        <span class="error-text"></span>
+                    </div>
+                </form>
+
+                <div class="form-footer">
+                    <p>&copy; 2024 AlwaysControl Technology. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

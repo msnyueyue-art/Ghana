@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>EMS管理系统 - 设备详情</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/device-detail.css">
+    <link rel="stylesheet" href="css/distribution-view.css">
+</head>
+<body>
+    <!-- 侧边栏菜单 -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="images/logo.png" alt="Logo" class="sidebar-logo">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul class="nav-menu">
+                <!-- 仪表盘 -->
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">仪表盘</span>
+                    </a>
+                </li>
+
+                <!-- 站点管理 -->
+                <li class="nav-item">
+                    <a href="station-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span class="nav-text">站点管理</span>
+                    </a>
+                </li>
+
+                <!-- 设备管理 -->
+                <li class="nav-item active">
+                    <a href="device-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                        <span class="nav-text">设备管理</span>
+                    </a>
+                </li>
+
+                <!-- 报警管理 -->
+                <li class="nav-item">
+                    <a href="alarm-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="nav-text">报警管理</span>
+                    </a>
+                </li>
+
+                <!-- 策略管理 -->
+                <li class="nav-item">
+                    <a href="strategy-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="nav-text">策略管理</span>
+                    </a>
+                </li>
+
+                <!-- 报表中心 -->
+                <li class="nav-item">
+                    <a href="report-center.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 3v18h18"/>
+                            <path d="m19 9-5 5-4-4-3 3"/>
+                        </svg>
+                        <span class="nav-text">报表中心</span>
+                    </a>
+                </li>
+
+                <!-- 日志管理 -->
+                <li class="nav-item">
+                    <a href="log-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        <span class="nav-text">日志管理</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <div class="user-info">
+                    <p class="user-name" id="userName">管理员</p>
+                    <p class="user-role" id="userRole">系统管理员</p>
+                </div>
+            </div>
+            <button class="btn-logout" id="btnLogout" title="退出登录">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 顶部导航栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="btn-back" id="btnBack" title="返回">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M19 12H5M12 19l-7-7 7-7"/>
+                    </svg>
+                    <span>返回</span>
+                </button>
+                <h2 class="page-title">设备详情</h2>
+            </div>
+
+            <div class="topbar-right">
+                <button class="topbar-btn" id="notificationBtn" title="通知">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="notification-badge">3</span>
+                </button>
+
+                <button class="topbar-btn" id="settingsBtn" title="设置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6M5.6 5.6l4.2 4.2m4.2 4.2l4.2 4.2M1 12h6m6 0h6M5.6 18.4l4.2-4.2m4.2-4.2l4.2-4.2"/>
+                    </svg>
+                </button>
+
+                <div class="user-dropdown">
+                    <button class="user-dropdown-btn" id="userDropdownBtn">
+                        <div class="user-avatar-small">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <span id="topbarUserName">管理员</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 页面内容 -->
+        <div class="content-area">
+            <!-- 左右分栏布局 -->
+            <div class="detail-layout">
+                <!-- 左侧：配电图可视化 -->
+                <div class="detail-left">
+                    <!-- 设备标题栏 -->
+                    <div class="device-header">
+                        <div class="device-title-group">
+                            <h3 class="device-name" id="deviceName">逆变器-01</h3>
+                            <div class="device-status-group">
+                                <span class="status-dot online" id="deviceStatusDot"></span>
+                                <span class="status-text online" id="deviceStatusText">在线</span>
+                                <span class="device-state running" id="deviceState">运行中</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 配电图容器 -->
+                    <div class="distribution-container">
+                        <svg class="distribution-svg" viewBox="0 0 1000 600" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <!-- 渐变定义 -->
+                                <linearGradient id="solarGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#4FC3F7;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#0277BD;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+
+                            <!-- 气象信息面板 -->
+                            <g id="weatherInfo" class="weather-panel">
+                                <rect x="20" y="20" width="150" height="130" rx="8" class="panel-bg"/>
+                                <text x="95" y="40" class="panel-title" text-anchor="middle">气象信息</text>
+
+                                <text x="30" y="65" class="weather-label">辐照度:</text>
+                                <text x="150" y="65" class="weather-value" text-anchor="end" id="irradiance">313W/m2</text>
+
+                                <text x="30" y="85" class="weather-label">风速:</text>
+                                <text x="150" y="85" class="weather-value" text-anchor="end" id="windSpeed">2.3m/s</text>
+
+                                <text x="30" y="105" class="weather-label">温度:</text>
+                                <text x="150" y="105" class="weather-value" text-anchor="end" id="temperature">0°C</text>
+
+                                <text x="30" y="125" class="weather-label">湿度:</text>
+                                <text x="150" y="125" class="weather-value" text-anchor="end" id="humidity">0%</text>
+                            </g>
+
+                            <!-- 1#组串 -->
+                            <g id="stringGroup1" class="string-group">
+                                <text x="270" y="30" class="string-label" text-anchor="middle">1#组串</text>
+                                <text x="270" y="50" class="string-spec" text-anchor="middle">100(串)×190(W)</text>
+                                <text x="270" y="65" class="string-power" text-anchor="middle">发电功率≤19kWp</text>
+
+                                <!-- 太阳能板组 -->
+                                <rect x="240" y="80" width="60" height="40" rx="4" class="solar-panel"/>
+                                <line x1="260" y1="80" x2="260" y2="120" class="panel-line"/>
+                                <line x1="280" y1="80" x2="280" y2="120" class="panel-line"/>
+
+                                <rect x="240" y="130" width="60" height="40" rx="4" class="solar-panel"/>
+                                <line x1="260" y1="130" x2="260" y2="170" class="panel-line"/>
+                                <line x1="280" y1="130" x2="280" y2="170" class="panel-line"/>
+
+                                <rect x="240" y="180" width="60" height="40" rx="4" class="solar-panel"/>
+                                <line x1="260" y1="180" x2="260" y2="220" class="panel-line"/>
+                                <line x1="280" y1="180" x2="280" y2="220" class="panel-line"/>
+
+                                <!-- 连接线 -->
+                                <line x1="270" y1="220" x2="270" y2="280" class="connection-line power-flow"/>
+                            </g>
+
+                            <!-- 2#组串 -->
+                            <g id="stringGroup2" class="string-group">
+                                <text x="370" y="30" class="string-label" text-anchor="middle">2#组串</text>
+                                <text x="370" y="50" class="string-spec" text-anchor="middle">100(串)×190(W)</text>
+                                <text x="370" y="65" class="string-power" text-anchor="middle">发电功率≤19kWp</text>
+
+                                <!-- 太阳能板组 -->
+                                <rect x="340" y="80" width="60" height="40" rx="4" class="solar-panel"/>
+                                <line x1="360" y1="80" x2="360" y2="120" class="panel-line"/>
+                                <line x1="380" y1="80" x2="380" y2="120" class="panel-line"/>
+
+                                <rect x="340" y="130" width="60" height="40" rx="4" class="solar-panel"/>
+                                <line x1="360" y1="130" x2="360" y2="170" class="panel-line"/>
+                                <line x1="380" y1="130" x2="380" y2="170" class="panel-line"/>
+
+                                <rect x="340" y="180" width="60" height="40" rx="4" class="solar-panel"/>
+                                <line x1="360" y1="180" x2="360" y2="220" class="panel-line"/>
+                                <line x1="380" y1="180" x2="380" y2="220" class="panel-line"/>
+
+                                <!-- 连接线 -->
+                                <line x1="370" y1="220" x2="370" y2="280" class="connection-line power-flow"/>
+                            </g>
+
+                            <!-- DC侧参数 -->
+                            <g id="dcParams">
+                                <text x="230" y="265" class="bus-label">U: <tspan class="bus-value" id="pv1Voltage">0V</tspan></text>
+                                <text x="230" y="277" class="bus-label">I: <tspan class="bus-value" id="pv1Current">0A</tspan></text>
+
+                                <text x="370" y="265" class="bus-label">U: <tspan class="bus-value" id="pv2Voltage">697V</tspan></text>
+                                <text x="370" y="277" class="bus-label">I: <tspan class="bus-value" id="pv2Current">3.2A</tspan></text>
+                            </g>
+
+                            <!-- 逆变器 -->
+                            <g id="inverter1" class="inverter">
+                                <rect x="250" y="290" width="170" height="110" rx="8" class="inverter-bg"/>
+                                <text x="335" y="315" class="inverter-label" text-anchor="middle">1#逆变器</text>
+
+                                <!-- 逆变器图标 -->
+                                <rect x="305" y="325" width="60" height="40" rx="4" class="inverter-icon"/>
+                                <text x="335" y="350" class="inverter-icon-text" text-anchor="middle">~</text>
+                            </g>
+
+                            <!-- 逆变器参数 -->
+                            <g id="inverterParams">
+                                <!-- 有功功率 -->
+                                <text x="260" y="440" class="power-label">有功功率:</text>
+                                <text x="340" y="440" class="power-value-highlight" id="activePower">2.07kW</text>
+
+                                <!-- 功率因数 -->
+                                <text x="260" y="460" class="power-label">功率因数:</text>
+                                <text x="340" y="460" class="power-value" id="powerFactor">0.97</text>
+
+                                <!-- 频率 -->
+                                <text x="260" y="480" class="power-label">频率:</text>
+                                <text x="340" y="480" class="power-value" id="frequency">49.9Hz</text>
+                            </g>
+
+                            <!-- AC侧三相参数 -->
+                            <g id="acParams">
+                                <text x="440" y="310" class="phase-label">A相电压:</text>
+                                <text x="550" y="310" class="phase-value" text-anchor="end" id="voltageA">228.8V</text>
+
+                                <text x="440" y="330" class="phase-label">B相电压:</text>
+                                <text x="550" y="330" class="phase-value" text-anchor="end" id="voltageB">229.6V</text>
+
+                                <text x="440" y="350" class="phase-label">C相电压:</text>
+                                <text x="550" y="350" class="phase-value" text-anchor="end" id="voltageC">227.2V</text>
+
+                                <text x="440" y="380" class="phase-label">A相电流:</text>
+                                <text x="550" y="380" class="phase-value" text-anchor="end" id="currentA">3.5A</text>
+
+                                <text x="440" y="400" class="phase-label">B相电流:</text>
+                                <text x="550" y="400" class="phase-value" text-anchor="end" id="currentB">3.5A</text>
+
+                                <text x="440" y="420" class="phase-label">C相电流:</text>
+                                <text x="550" y="420" class="phase-value" text-anchor="end" id="currentC">3.5A</text>
+                            </g>
+
+                            <!-- 连接到并网柜 -->
+                            <line x1="335" y1="400" x2="335" y2="480" class="connection-line power-flow thick-line"/>
+                            <line x1="335" y1="480" x2="600" y2="480" class="connection-line power-flow thick-line"/>
+
+                            <!-- 并网柜 -->
+                            <g id="gridCabinet" class="grid-cabinet">
+                                <rect x="600" y="450" width="70" height="70" rx="6" class="cabinet-icon"/>
+                                <text x="635" y="490" class="cabinet-icon-text" text-anchor="middle">⚡</text>
+                                <text x="635" y="540" class="cabinet-label" text-anchor="middle">0.4kV配电房</text>
+                                <text x="635" y="555" class="cabinet-label" text-anchor="middle">低压并网柜</text>
+                            </g>
+
+                            <!-- 连接到电网 -->
+                            <line x1="670" y1="485" x2="750" y2="485" class="connection-line power-flow thick-line"/>
+
+                            <!-- 电网图标 -->
+                            <g id="gridIcon" class="grid">
+                                <line x1="750" y1="455" x2="750" y2="515" class="grid-pole"/>
+                                <line x1="730" y1="465" x2="770" y2="465" class="grid-line"/>
+                                <line x1="735" y1="475" x2="765" y2="475" class="grid-line"/>
+                                <line x1="740" y1="485" x2="760" y2="485" class="grid-line"/>
+                                <line x1="735" y1="495" x2="765" y2="495" class="grid-line"/>
+                                <line x1="730" y1="505" x2="770" y2="505" class="grid-line"/>
+                                <text x="750" y="535" class="grid-label" text-anchor="middle">电网</text>
+                            </g>
+
+                            <!-- 逆变器信息框 -->
+                            <g id="inverterInfo" class="cabinet-info">
+                                <rect x="700" y="150" width="200" height="100" rx="8" class="info-box"/>
+                                <text x="800" y="175" class="info-title" text-anchor="middle">逆变器·阳光电源</text>
+                                <text x="720" y="200" class="info-text">逆变器型号: SG33CX</text>
+                                <text x="720" y="220" class="info-text">最大直流功率: 57KW</text>
+                                <text x="720" y="240" class="info-text">额定交流功率: 33KW</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- 底部告警提示 -->
+                    <div class="alarm-notice">
+                        <svg class="alarm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        <span class="alarm-text">告警・逆变器异常 3 分钟前</span>
+                    </div>
+                </div>
+
+                <!-- 右侧:数据展示区域 -->
+                <div class="detail-right">
+                    <!-- 标签栏 -->
+                    <div class="data-tabs">
+                        <button class="data-tab active" data-tab="realtime">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                            </svg>
+                            <span>实时数据</span>
+                        </button>
+                        <button class="data-tab" data-tab="history">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M3 3v18h18"/>
+                                <path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/>
+                            </svg>
+                            <span>历史数据</span>
+                        </button>
+                    </div>
+
+                    <!-- 实时数据内容 -->
+                    <div class="tab-content active" id="realtimeContent">
+                        <!-- 模块1：基本信息 -->
+                        <div class="data-module">
+                            <div class="module-header">
+                                <svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <circle cx="12" cy="12" r="10"/>
+                                    <line x1="12" y1="16" x2="12" y2="12"/>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                </svg>
+                                <h4 class="module-title">基本信息</h4>
+                            </div>
+                            <div class="module-content">
+                                <div class="info-row">
+                                    <span class="info-label">厂家:</span>
+                                    <span class="info-value">阳光电源</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">设备型号:</span>
+                                    <span class="info-value">SG33CX</span>
+                                </div>
+                                <div class="info-row">
+                                    <span class="info-label">额定功率:</span>
+                                    <span class="info-value">33 kW</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 模块2：PCS直流侧参数 -->
+                        <div class="data-module">
+                            <div class="module-header">
+                                <svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+                                </svg>
+                                <h4 class="module-title">PCS 直流侧参数</h4>
+                            </div>
+                            <div class="module-content">
+                                <!-- PV1 -->
+                                <div class="param-group">
+                                    <h5 class="param-group-title">PV1</h5>
+                                    <div class="param-grid">
+                                        <div class="param-item">
+                                            <span class="param-label">直流电压</span>
+                                            <span class="param-value" id="pv1VoltageValue">0 V</span>
+                                        </div>
+                                        <div class="param-item">
+                                            <span class="param-label">直流电流</span>
+                                            <span class="param-value" id="pv1CurrentValue">0 A</span>
+                                        </div>
+                                        <div class="param-item">
+                                            <span class="param-label">直流功率</span>
+                                            <span class="param-value highlight" id="pv1PowerValue">0 kW</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- PV2 -->
+                                <div class="param-group">
+                                    <h5 class="param-group-title">PV2</h5>
+                                    <div class="param-grid">
+                                        <div class="param-item">
+                                            <span class="param-label">直流电压</span>
+                                            <span class="param-value" id="pv2VoltageValue">697 V</span>
+                                        </div>
+                                        <div class="param-item">
+                                            <span class="param-label">直流电流</span>
+                                            <span class="param-value" id="pv2CurrentValue">3.2 A</span>
+                                        </div>
+                                        <div class="param-item">
+                                            <span class="param-label">直流功率</span>
+                                            <span class="param-value highlight" id="pv2PowerValue">2.23 kW</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 模块3：PCS交流侧参数 -->
+                        <div class="data-module">
+                            <div class="module-header">
+                                <svg class="module-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                                </svg>
+                                <h4 class="module-title">PCS 交流侧参数</h4>
+                            </div>
+                            <div class="module-content">
+                                <!-- 子模块1：总功率信息 -->
+                                <div class="param-submodule">
+                                    <div class="param-grid">
+                                        <div class="param-item">
+                                            <span class="param-label">总有功功率</span>
+                                            <span class="param-value highlight large" id="totalActivePower">2.07 kW</span>
+                                        </div>
+                                        <div class="param-item">
+                                            <span class="param-label">功率因数</span>
+                                            <span class="param-value" id="powerFactorValue">0.97</span>
+                                        </div>
+                                        <div class="param-item">
+                                            <span class="param-label">频率</span>
+                                            <span class="param-value" id="frequencyValue">49.9 Hz</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- 子模块2：三相参数 -->
+                                <div class="param-submodule">
+                                    <h5 class="param-submodule-title">三相参数</h5>
+                                    <div class="phase-grid">
+                                        <!-- A相 -->
+                                        <div class="phase-row">
+                                            <span class="phase-name">A相</span>
+                                            <div class="phase-params">
+                                                <div class="phase-param">
+                                                    <span class="phase-param-label">电压</span>
+                                                    <span class="phase-param-value" id="voltageAValue">228.8 V</span>
+                                                </div>
+                                                <div class="phase-param">
+                                                    <span class="phase-param-label">电流</span>
+                                                    <span class="phase-param-value" id="currentAValue">3.5 A</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- B相 -->
+                                        <div class="phase-row">
+                                            <span class="phase-name">B相</span>
+                                            <div class="phase-params">
+                                                <div class="phase-param">
+                                                    <span class="phase-param-label">电压</span>
+                                                    <span class="phase-param-value" id="voltageBValue">229.6 V</span>
+                                                </div>
+                                                <div class="phase-param">
+                                                    <span class="phase-param-label">电流</span>
+                                                    <span class="phase-param-value" id="currentBValue">3.5 A</span>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- C相 -->
+                                        <div class="phase-row">
+                                            <span class="phase-name">C相</span>
+                                            <div class="phase-params">
+                                                <div class="phase-param">
+                                                    <span class="phase-param-label">电压</span>
+                                                    <span class="phase-param-value" id="voltageCValue">227.2 V</span>
+                                                </div>
+                                                <div class="phase-param">
+                                                    <span class="phase-param-label">电流</span>
+                                                    <span class="phase-param-value" id="currentCValue">3.5 A</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 历史数据内容 -->
+                    <div class="tab-content" id="historyContent">
+                        <!-- 收益趋势图表 -->
+                        <div class="chart-module">
+                            <div class="chart-header">
+                                <h4 class="chart-title">收益趋势</h4>
+                                <div class="chart-controls">
+                                    <div class="time-dimension-buttons">
+                                        <button class="time-btn active" data-dimension="day" data-chart="benefit">日</button>
+                                        <button class="time-btn" data-dimension="month" data-chart="benefit">月</button>
+                                        <button class="time-btn" data-dimension="year" data-chart="benefit">年</button>
+                                        <button class="time-btn" data-dimension="total" data-chart="benefit">总</button>
+                                    </div>
+                                    <div class="date-picker">
+                                        <span class="date-text" id="benefitDateText">2025/12/25</span>
+                                        <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                        <input type="date" class="date-input" id="benefitDateInput" value="2025-12-25">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-marker bar" style="background: #FF5252;"></span>
+                                    <span class="legend-label">收益</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-marker line" style="background: #42A5F5;"></span>
+                                    <span class="legend-label">用电量</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-marker line" style="background: #FFC107;"></span>
+                                    <span class="legend-label">发电量</span>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="benefitChart" width="800" height="280"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- PCS功率转换历史图表 -->
+                        <div class="chart-module">
+                            <div class="chart-header">
+                                <h4 class="chart-title">PCS 功率转换历史</h4>
+                                <div class="chart-controls">
+                                    <div class="time-dimension-buttons">
+                                        <button class="time-btn active" data-dimension="day" data-chart="power">日</button>
+                                        <button class="time-btn" data-dimension="month" data-chart="power">月</button>
+                                        <button class="time-btn" data-dimension="year" data-chart="power">年</button>
+                                        <button class="time-btn" data-dimension="total" data-chart="power">总</button>
+                                    </div>
+                                    <div class="date-picker">
+                                        <span class="date-text" id="powerDateText">2025/08/11</span>
+                                        <svg class="calendar-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                                            <line x1="16" y1="2" x2="16" y2="6"/>
+                                            <line x1="8" y1="2" x2="8" y2="6"/>
+                                            <line x1="3" y1="10" x2="21" y2="10"/>
+                                        </svg>
+                                        <input type="date" class="date-input" id="powerDateInput" value="2025-08-11">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="legend-marker line" style="background: #42A5F5;"></span>
+                                    <span class="legend-label">AC 功率输出</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-marker line" style="background: #FF5252;"></span>
+                                    <span class="legend-label">DC 功率输入</span>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="powerConversionChart" width="800" height="280"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/device-detail.js"></script>
+</body>
+</html>

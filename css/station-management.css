@@ -1,0 +1,726 @@
+/* ==================== 站点管理页面样式 ==================== */
+
+/* 站点管理卡片 */
+.station-management-card {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.08);
+    border: 1px solid #e3f2fd;
+    overflow: hidden;
+}
+
+/* ==================== 搜索操作区样式 ==================== */
+.search-section {
+    padding: 24px;
+    border-bottom: 1px solid #f0f4f8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    background: #f5f9fc;
+}
+
+.search-left {
+    flex: 1;
+    display: flex;
+    align-items: center;
+}
+
+.search-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.btn-query,
+.btn-reset {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-query {
+    background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.3);
+}
+
+.btn-query:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.4);
+}
+
+.btn-reset {
+    background: #e3f2fd;
+    color: #64b5f6;
+}
+
+.btn-reset:hover {
+    background: #bbdefb;
+}
+
+.btn-query svg,
+.btn-reset svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+}
+
+/* ==================== 功能按钮区样式 ==================== */
+.action-section {
+    padding: 16px 24px;
+    border-bottom: 1px solid #f0f4f8;
+    background: #ffffff;
+}
+
+.btn-add-station {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.3);
+}
+
+.btn-add-station:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.4);
+}
+
+.btn-add-station svg {
+    width: 18px;
+    height: 18px;
+    stroke-width: 2.5;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 14px;
+    width: 18px;
+    height: 18px;
+    stroke-width: 2;
+    color: #78909c;
+    pointer-events: none;
+}
+
+.search-input {
+    width: 300px;
+    padding: 10px 14px 10px 42px;
+    border: 2px solid #e3f2fd;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #37474f;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-input:focus {
+    border-color: #64b5f6;
+    box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.1);
+}
+
+.search-input::placeholder {
+    color: #b0bec5;
+}
+
+/* ==================== 列表区样式 ==================== */
+.station-list-section {
+    padding: 0;
+}
+
+/* ==================== 分页区样式 ==================== */
+.pagination-section {
+    padding: 16px 24px;
+    border-top: 1px solid #f0f4f8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+}
+
+.pagination-info {
+    font-size: 14px;
+    color: #78909c;
+}
+
+.pagination-info span {
+    font-weight: 600;
+    color: #1976d2;
+}
+
+.pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pagination-btn {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #e3f2fd;
+    background: white;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: #64b5f6;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #e3f2fd;
+    border-color: #64b5f6;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-btn svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+}
+
+.pagination-pages {
+    padding: 0 12px;
+    font-size: 14px;
+    color: #37474f;
+}
+
+.pagination-pages span {
+    font-weight: 600;
+    color: #1976d2;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.station-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.station-table thead {
+    background: #f5f9fc;
+    border-bottom: 2px solid #e3f2fd;
+}
+
+.station-table th {
+    padding: 16px 20px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: #78909c;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.station-table tbody tr {
+    border-bottom: 1px solid #f0f4f8;
+    transition: all 0.3s ease;
+}
+
+.station-table tbody tr:hover {
+    background: #f5f9fc;
+}
+
+.station-table td {
+    padding: 18px 20px;
+    font-size: 14px;
+    color: #37474f;
+}
+
+.station-name {
+    font-weight: 600;
+    color: #1976d2;
+}
+
+.real-time-power {
+    color: #66bb6a;
+    font-weight: 500;
+}
+
+/* 操作按钮 */
+.action-buttons {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.btn-goto,
+.btn-edit,
+.btn-delete {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-goto svg,
+.btn-edit svg,
+.btn-delete svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+}
+
+.btn-goto {
+    background: #e3f2fd;
+    color: #64b5f6;
+}
+
+.btn-goto:hover {
+    background: #64b5f6;
+    color: white;
+    transform: translateX(2px);
+}
+
+.btn-edit {
+    background: #fff3e0;
+    color: #ffa726;
+}
+
+.btn-edit:hover {
+    background: #ffa726;
+    color: white;
+}
+
+.btn-delete {
+    background: #ffebee;
+    color: #ef5350;
+}
+
+.btn-delete:hover {
+    background: #ef5350;
+    color: white;
+}
+
+/* ==================== 弹框样式 ==================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    backdrop-filter: blur(4px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+}
+
+.modal-container {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 90vh;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 弹框头部 */
+.modal-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f0f4f8;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f5f9fc;
+}
+
+.modal-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #37474f;
+}
+
+.modal-close {
+    width: 32px;
+    height: 32px;
+    border: none;
+    background: none;
+    color: #78909c;
+    cursor: pointer;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+    background: #e3f2fd;
+    color: #64b5f6;
+}
+
+.modal-close svg {
+    width: 20px;
+    height: 20px;
+    stroke-width: 2;
+}
+
+/* 弹框内容 */
+.modal-body {
+    padding: 24px;
+    overflow-y: auto;
+    max-height: calc(90vh - 160px);
+}
+
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-body::-webkit-scrollbar-thumb {
+    background: #e3f2fd;
+    border-radius: 3px;
+}
+
+/* 表单区域 */
+.form-section {
+    margin-bottom: 28px;
+}
+
+.form-section:last-child {
+    margin-bottom: 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #37474f;
+    margin-bottom: 16px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.form-row:last-child {
+    margin-bottom: 0;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-label {
+    font-size: 13px;
+    font-weight: 500;
+    color: #78909c;
+}
+
+.required {
+    color: #ef5350;
+}
+
+.form-input,
+.form-select {
+    padding: 10px 14px;
+    border: 2px solid #e3f2fd;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #37474f;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-input:focus,
+.form-select:focus {
+    border-color: #64b5f6;
+    box-shadow: 0 0 0 3px rgba(100, 181, 246, 0.1);
+}
+
+.form-input::placeholder {
+    color: #b0bec5;
+}
+
+/* 设备列表样式 */
+.btn-add-device {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background: #e3f2fd;
+    color: #64b5f6;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-add-device:hover {
+    background: #64b5f6;
+    color: white;
+}
+
+.btn-add-device svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2.5;
+}
+
+.devices-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.device-item {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    background: #f5f9fc;
+    border-radius: 8px;
+    border: 2px solid #e3f2fd;
+    transition: all 0.3s ease;
+}
+
+.device-item:hover {
+    border-color: #bbdefb;
+}
+
+.device-item-content {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.btn-remove-device {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    align-self: center;
+    border: none;
+    background: #ffebee;
+    color: #ef5350;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.btn-remove-device:hover {
+    background: #ef5350;
+    color: white;
+}
+
+.btn-remove-device svg {
+    width: 16px;
+    height: 16px;
+    stroke-width: 2;
+}
+
+/* 弹框底部 */
+.modal-footer {
+    padding: 16px 24px;
+    border-top: 1px solid #f0f4f8;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    background: #f5f9fc;
+}
+
+.btn-cancel,
+.btn-submit {
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-cancel {
+    background: #e3f2fd;
+    color: #64b5f6;
+}
+
+.btn-cancel:hover {
+    background: #bbdefb;
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, #64b5f6 0%, #42a5f5 100%);
+    color: white;
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.3);
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(100, 181, 246, 0.4);
+}
+
+/* ==================== 响应式设计 ==================== */
+@media (max-width: 992px) {
+    .search-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-left,
+    .search-right {
+        justify-content: center;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .modal-container {
+        width: 95%;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .device-item-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .search-section {
+        padding: 16px;
+    }
+
+    .station-table th,
+    .station-table td {
+        padding: 12px 14px;
+        font-size: 13px;
+    }
+
+    .action-buttons {
+        flex-wrap: wrap;
+    }
+
+    .modal-body {
+        padding: 16px;
+    }
+
+    .modal-footer {
+        flex-direction: column-reverse;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+        width: 100%;
+    }
+}
+
+@media (max-width: 576px) {
+    .table-wrapper {
+        overflow-x: scroll;
+    }
+
+    .station-table {
+        min-width: 800px;
+    }
+
+    .btn-add-station span {
+        display: none;
+    }
+
+    .modal-container {
+        max-height: 95vh;
+        border-radius: 8px;
+    }
+}
+
+/* ==================== 状态徽章样式 ==================== */
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    min-width: 60px;
+}
+
+.status-badge.status-online {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-badge.status-offline {
+    background: #fee2e2;
+    color: #991b1b;
+}

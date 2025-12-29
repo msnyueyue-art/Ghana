@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>EMS管理系统 - 人员管理</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/user-management.css">
+</head>
+<body>
+    <!-- 侧边栏菜单 -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="images/logo.png" alt="Logo" class="sidebar-logo">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul class="nav-menu">
+                <!-- 仪表盘 -->
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">仪表盘</span>
+                    </a>
+                </li>
+
+                <!-- 站点管理 -->
+                <li class="nav-item">
+                    <a href="station-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span class="nav-text">站点管理</span>
+                    </a>
+                </li>
+
+                <!-- 设备管理 -->
+                <li class="nav-item">
+                    <a href="device-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                        <span class="nav-text">设备管理</span>
+                    </a>
+                </li>
+
+                <!-- 报警管理 -->
+                <li class="nav-item">
+                    <a href="alarm-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="nav-text">报警管理</span>
+                    </a>
+                </li>
+
+                <!-- 策略管理 -->
+                <li class="nav-item">
+                    <a href="strategy-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="nav-text">策略管理</span>
+                    </a>
+                </li>
+
+                <!-- 报表中心 -->
+                <li class="nav-item">
+                    <a href="report-center.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 3v18h18"/>
+                            <path d="m19 9-5 5-4-4-3 3"/>
+                        </svg>
+                        <span class="nav-text">报表中心</span>
+                    </a>
+                </li>
+
+                <!-- 日志管理 -->
+                <li class="nav-item">
+                    <a href="log-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        <span class="nav-text">日志管理</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <div class="user-info">
+                    <p class="user-name" id="userName">管理员</p>
+                    <p class="user-role" id="userRole">系统管理员</p>
+                </div>
+            </div>
+            <button class="btn-logout" id="btnLogout" title="退出登录">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 顶部导航栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h2 class="page-title">人员管理</h2>
+            </div>
+
+            <div class="topbar-right">
+                <a href="alarm-management.html" class="topbar-btn" id="notificationBtn" title="通知">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="notification-badge">8</span>
+                </a>
+
+                <button class="topbar-btn" id="settingsBtn" title="设置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6M5.6 5.6l4.2 4.2m4.2 4.2l4.2 4.2M1 12h6m6 0h6M5.6 18.4l4.2-4.2m4.2-4.2l4.2-4.2"/>
+                    </svg>
+                </button>
+
+                <div class="user-dropdown">
+                    <button class="user-dropdown-btn" id="userDropdownBtn">
+                        <div class="user-avatar-small">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <span id="topbarUserName">管理员</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 页面内容 -->
+        <div class="content-area">
+            <!-- 筛选搜索区 -->
+            <div class="filter-section">
+                <div class="search-box">
+                    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                    <input type="text" id="userSearchInput" class="search-input" placeholder="搜索账称、账号...">
+                </div>
+                <select class="role-filter" id="roleFilter">
+                    <option value="">全部角色</option>
+                    <option value="super-admin">超级管理员</option>
+                    <option value="operator">运维人员</option>
+                    <option value="staff">操作员</option>
+                    <option value="visitor">访客</option>
+                </select>
+                <div class="filter-actions">
+                    <button class="btn btn-primary" id="searchBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"/>
+                            <path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        查询
+                    </button>
+                    <button class="btn btn-secondary" id="resetBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                            <path d="M21 3v5h-5"/>
+                        </svg>
+                        重置
+                    </button>
+                </div>
+            </div>
+
+            <!-- 操作区域 -->
+            <div class="action-section">
+                <button class="btn btn-primary" id="createBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    新增人员
+                </button>
+                <button class="btn btn-secondary" id="exportBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="7 10 12 15 17 10"/>
+                        <line x1="12" y1="15" x2="12" y2="3"/>
+                    </svg>
+                    导出
+                </button>
+            </div>
+
+            <!-- 表格区域 -->
+            <div class="table-container">
+                <table class="user-table">
+                    <thead>
+                        <tr>
+                            <th width="120">账称</th>
+                            <th width="200">账号</th>
+                            <th width="150">角色</th>
+                            <th>权限站点</th>
+                            <th width="100">状态</th>
+                            <th width="180">创建时间</th>
+                            <th width="180">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                        <!-- 数据由JS动态生成 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分页区域 -->
+            <div class="pagination-section">
+                <div class="pagination-info" id="paginationInfo">
+                    显示 1-4 条,共 4 条
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="prevPageBtn" title="上一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <div class="pagination-pages">
+                        第 <span id="currentPage">1</span> / <span id="totalPages">1</span> 页
+                    </div>
+                    <button class="pagination-btn" id="nextPageBtn" title="下一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 新增/编辑人员弹窗 -->
+    <div class="modal" id="userModal">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">新增人员</h3>
+                <button class="modal-close" id="modalClose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="userForm">
+                    <!-- 基本信息 -->
+                    <div class="form-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">账称 <span class="required">*</span></label>
+                                <input type="text" class="form-input" id="userName" placeholder="请输入账称" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">账号 <span class="required">*</span></label>
+                                <input type="email" class="form-input" id="userAccount" placeholder="请输入邮箱作为账号" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 角色设置 -->
+                    <div class="form-section">
+                        <h4 class="section-title">角色</h4>
+                        <div class="role-checkboxes">
+                            <label class="role-checkbox-label">
+                                <input type="checkbox" class="role-checkbox" value="super-admin" data-role="超级管理员">
+                                <span>超级管理员</span>
+                            </label>
+                            <label class="role-checkbox-label">
+                                <input type="checkbox" class="role-checkbox" value="operator" data-role="运维人员">
+                                <span>运维人员</span>
+                            </label>
+                            <label class="role-checkbox-label">
+                                <input type="checkbox" class="role-checkbox" value="staff" data-role="操作员">
+                                <span>操作员</span>
+                            </label>
+                            <label class="role-checkbox-label">
+                                <input type="checkbox" class="role-checkbox" value="visitor" data-role="访客">
+                                <span>访客</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 设备权限 -->
+                    <div class="form-section">
+                        <h4 class="section-title">设备权限</h4>
+                        <div class="device-permissions-tree" id="devicePermissionsTree">
+                            <!-- 北京数据中心 -->
+                            <div class="permission-group">
+                                <div class="permission-item parent-item">
+                                    <label class="permission-label">
+                                        <input type="checkbox" class="permission-checkbox parent-checkbox" data-station="beijing">
+                                        <span class="permission-icon">
+                                            <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <path d="M9 18l6-6-6-6"/>
+                                            </svg>
+                                        </span>
+                                        <span class="permission-name">北京数据中心</span>
+                                    </label>
+                                </div>
+                                <div class="permission-children">
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="beijing" data-device="storage-001">
+                                            <span class="permission-name">储能柜-001</span>
+                                        </label>
+                                    </div>
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="beijing" data-device="storage-002">
+                                            <span class="permission-name">储能柜-002</span>
+                                        </label>
+                                    </div>
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="beijing" data-device="storage-003">
+                                            <span class="permission-name">储能柜-003</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 上海工业园区 -->
+                            <div class="permission-group">
+                                <div class="permission-item parent-item">
+                                    <label class="permission-label">
+                                        <input type="checkbox" class="permission-checkbox parent-checkbox" data-station="shanghai">
+                                        <span class="permission-icon">
+                                            <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <path d="M9 18l6-6-6-6"/>
+                                            </svg>
+                                        </span>
+                                        <span class="permission-name">上海工业园区</span>
+                                    </label>
+                                </div>
+                                <div class="permission-children">
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="shanghai" data-device="inverter-001">
+                                            <span class="permission-name">逆变器-001</span>
+                                        </label>
+                                    </div>
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="shanghai" data-device="inverter-002">
+                                            <span class="permission-name">逆变器-002</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 深圳科技园 -->
+                            <div class="permission-group">
+                                <div class="permission-item parent-item">
+                                    <label class="permission-label">
+                                        <input type="checkbox" class="permission-checkbox parent-checkbox" data-station="shenzhen">
+                                        <span class="permission-icon">
+                                            <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <path d="M9 18l6-6-6-6"/>
+                                            </svg>
+                                        </span>
+                                        <span class="permission-name">深圳科技园</span>
+                                    </label>
+                                </div>
+                                <div class="permission-children">
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="shenzhen" data-device="pcs-001">
+                                            <span class="permission-name">PCS-001</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 光伏电站A -->
+                            <div class="permission-group">
+                                <div class="permission-item parent-item">
+                                    <label class="permission-label">
+                                        <input type="checkbox" class="permission-checkbox parent-checkbox" data-station="pv-a">
+                                        <span class="permission-icon">
+                                            <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <path d="M9 18l6-6-6-6"/>
+                                            </svg>
+                                        </span>
+                                        <span class="permission-name">光伏电站A</span>
+                                    </label>
+                                </div>
+                                <div class="permission-children">
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="pv-a" data-device="inverter-001">
+                                            <span class="permission-name">逆变器-001</span>
+                                        </label>
+                                    </div>
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="pv-a" data-device="inverter-002">
+                                            <span class="permission-name">逆变器-002</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 广州商业中心 -->
+                            <div class="permission-group">
+                                <div class="permission-item parent-item">
+                                    <label class="permission-label">
+                                        <input type="checkbox" class="permission-checkbox parent-checkbox" data-station="guangzhou">
+                                        <span class="permission-icon">
+                                            <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <path d="M9 18l6-6-6-6"/>
+                                            </svg>
+                                        </span>
+                                        <span class="permission-name">广州商业中心</span>
+                                    </label>
+                                </div>
+                                <div class="permission-children">
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="guangzhou" data-device="storage-001">
+                                            <span class="permission-name">储能柜-001</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 成都物流基地 -->
+                            <div class="permission-group">
+                                <div class="permission-item parent-item">
+                                    <label class="permission-label">
+                                        <input type="checkbox" class="permission-checkbox parent-checkbox" data-station="chengdu">
+                                        <span class="permission-icon">
+                                            <svg class="collapse-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                                <path d="M9 18l6-6-6-6"/>
+                                            </svg>
+                                        </span>
+                                        <span class="permission-name">成都物流基地</span>
+                                    </label>
+                                </div>
+                                <div class="permission-children">
+                                    <div class="permission-item child-item">
+                                        <label class="permission-label">
+                                            <input type="checkbox" class="permission-checkbox child-checkbox" data-station="chengdu" data-device="storage-001">
+                                            <span class="permission-name">储能柜-001</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelBtn">取消</button>
+                <button class="btn btn-primary" id="saveBtn">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/user-management.js"></script>
+</body>
+</html>

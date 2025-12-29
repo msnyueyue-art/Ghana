@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>EMS管理系统 - 日志管理</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/log-management.css">
+</head>
+<body>
+    <!-- 侧边栏菜单 -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <img src="images/logo.png" alt="Logo" class="sidebar-logo">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M3 12h18M3 6h18M3 18h18"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul class="nav-menu">
+                <!-- 仪表盘 -->
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="3" y="3" width="7" height="7"/>
+                            <rect x="14" y="3" width="7" height="7"/>
+                            <rect x="14" y="14" width="7" height="7"/>
+                            <rect x="3" y="14" width="7" height="7"/>
+                        </svg>
+                        <span class="nav-text">仪表盘</span>
+                    </a>
+                </li>
+
+                <!-- 站点管理 -->
+                <li class="nav-item">
+                    <a href="station-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <span class="nav-text">站点管理</span>
+                    </a>
+                </li>
+
+                <!-- 设备管理 -->
+                <li class="nav-item">
+                    <a href="device-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                        </svg>
+                        <span class="nav-text">设备管理</span>
+                    </a>
+                </li>
+
+                <!-- 报警管理 -->
+                <li class="nav-item">
+                    <a href="alarm-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/>
+                        </svg>
+                        <span class="nav-text">报警管理</span>
+                    </a>
+                </li>
+
+                <!-- 策略管理 -->
+                <li class="nav-item">
+                    <a href="strategy-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            <path d="M2 17l10 5 10-5"/>
+                            <path d="M2 12l10 5 10-5"/>
+                        </svg>
+                        <span class="nav-text">策略管理</span>
+                    </a>
+                </li>
+
+                <!-- 报表中心 -->
+                <li class="nav-item">
+                    <a href="report-center.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 3v18h18"/>
+                            <path d="m19 9-5 5-4-4-3 3"/>
+                        </svg>
+                        <span class="nav-text">报表中心</span>
+                    </a>
+                </li>
+
+                <!-- 日志管理 -->
+                <li class="nav-item active">
+                    <a href="log-management.html" class="nav-link">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                        <span class="nav-text">日志管理</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                        <circle cx="12" cy="7" r="4"/>
+                    </svg>
+                </div>
+                <div class="user-info">
+                    <p class="user-name" id="userName">管理员</p>
+                    <p class="user-role" id="userRole">系统管理员</p>
+                </div>
+            </div>
+            <button class="btn-logout" id="btnLogout" title="退出登录">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+            </button>
+        </div>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 顶部导航栏 -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <h2 class="page-title">日志管理</h2>
+            </div>
+
+            <div class="topbar-right">
+                <a href="alarm-management.html" class="topbar-btn" id="notificationBtn" title="通知">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3zm-8.27 4a2 2 0 0 1-3.46 0"/>
+                    </svg>
+                    <span class="notification-badge">8</span>
+                </a>
+
+                <button class="topbar-btn" id="settingsBtn" title="设置">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M12 1v6m0 6v6M5.6 5.6l4.2 4.2m4.2 4.2l4.2 4.2M1 12h6m6 0h6M5.6 18.4l4.2-4.2m4.2-4.2l4.2-4.2"/>
+                    </svg>
+                </button>
+
+                <div class="user-dropdown">
+                    <button class="user-dropdown-btn" id="userDropdownBtn">
+                        <div class="user-avatar-small">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                <circle cx="12" cy="7" r="4"/>
+                            </svg>
+                        </div>
+                        <span id="topbarUserName">管理员</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- 页面内容 -->
+        <div class="content-area">
+            <!-- 筛选条件区 -->
+            <div class="filter-section">
+                <div class="filter-row">
+                    <!-- 时间范围 -->
+                    <div class="filter-item filter-item-large">
+                        <label class="filter-label">时间范围</label>
+                        <div class="datetime-range-picker">
+                            <input type="datetime-local" id="startTime" class="datetime-input" value="2025-01-26T00:00">
+                            <span class="datetime-separator">至</span>
+                            <input type="datetime-local" id="endTime" class="datetime-input" value="2025-01-26T23:59">
+                        </div>
+                    </div>
+
+                    <!-- 操作分类 -->
+                    <div class="filter-item">
+                        <label class="filter-label">操作分类</label>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">全部分类</option>
+                            <option value="MANUAL">人工操作</option>
+                            <option value="AUTO">系统自动</option>
+                            <option value="PROTECTION">保护动作</option>
+                        </select>
+                    </div>
+
+                    <!-- 操作类型 -->
+                    <div class="filter-item">
+                        <label class="filter-label">操作类型</label>
+                        <select id="typeFilter" class="filter-select">
+                            <option value="">全部类型</option>
+                            <optgroup label="策略操作">
+                                <option value="策略创建">策略创建</option>
+                                <option value="策略修改">策略修改</option>
+                                <option value="策略下发">策略下发</option>
+                                <option value="策略启用">策略启用</option>
+                                <option value="策略停用">策略停用</option>
+                            </optgroup>
+                            <optgroup label="设备控制">
+                                <option value="功率控制">功率控制</option>
+                                <option value="启停控制">启停控制</option>
+                                <option value="断路器操作">断路器操作</option>
+                                <option value="模式切换">模式切换</option>
+                                <option value="参数设置">参数设置</option>
+                            </optgroup>
+                            <optgroup label="保护动作">
+                                <option value="过载保护">过载保护</option>
+                                <option value="电压保护">电压保护</option>
+                                <option value="温度保护">温度保护</option>
+                                <option value="急停触发">急停触发</option>
+                            </optgroup>
+                            <optgroup label="系统管理">
+                                <option value="用户登录">用户登录</option>
+                                <option value="权限变更">权限变更</option>
+                                <option value="配置变更">配置变更</option>
+                                <option value="数据导出">数据导出</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <!-- 执行结果 -->
+                    <div class="filter-item">
+                        <label class="filter-label">执行结果</label>
+                        <select id="resultFilter" class="filter-select">
+                            <option value="">全部结果</option>
+                            <option value="success">成功</option>
+                            <option value="failed">失败</option>
+                            <option value="partial">部分成功</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <!-- 操作用户 -->
+                    <div class="filter-item">
+                        <label class="filter-label">操作用户</label>
+                        <input type="text" id="operatorSearch" class="filter-input" placeholder="输入用户名或账号">
+                    </div>
+
+                    <!-- 操作对象 -->
+                    <div class="filter-item">
+                        <label class="filter-label">操作对象</label>
+                        <input type="text" id="targetSearch" class="filter-input" placeholder="输入设备名称或策略名称">
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="filter-actions">
+                        <button class="btn btn-primary" id="searchBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="m21 21-4.35-4.35"/>
+                            </svg>
+                            查询
+                        </button>
+                        <button class="btn btn-secondary" id="resetBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/>
+                                <path d="M21 3v5h-5"/>
+                            </svg>
+                            重置
+                        </button>
+                        <button class="btn btn-success" id="exportBtn">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            导出日志
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 统计信息卡片 -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-blue">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M3 3v18h18"/>
+                            <path d="m19 9-5 5-4-4-3 3"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">今日操作总数</div>
+                        <div class="stat-value" id="todayTotal">10</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-green">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">成功操作</div>
+                        <div class="stat-value" id="successCount">8</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-red">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">失败操作</div>
+                        <div class="stat-value" id="failedCount">1</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon stat-icon-orange">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                    <div class="stat-content">
+                        <div class="stat-label">阻护动作</div>
+                        <div class="stat-value" id="protectionCount">2</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 日志列表 -->
+            <div class="table-container">
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th width="150">操作时间</th>
+                            <th width="140">日志ID</th>
+                            <th width="100">操作分类</th>
+                            <th width="120">操作类型</th>
+                            <th width="120">操作用户</th>
+                            <th width="180">操作对象</th>
+                            <th>操作内容</th>
+                            <th width="100">执行结果</th>
+                            <th width="120">操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody">
+                        <!-- 数据将通过 JavaScript 动态生成 -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- 分页 -->
+            <div class="pagination-section">
+                <div class="pagination-info" id="paginationInfo">
+                    共 <span id="totalLogs">10</span> 条日志
+                </div>
+                <div class="pagination-controls">
+                    <button class="pagination-btn" id="prevPage" title="上一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                    </button>
+                    <div class="pagination-pages">
+                        第 <span id="currentPage">1</span> / <span id="totalPages">1</span> 页
+                    </div>
+                    <button class="pagination-btn" id="nextPage" title="下一页">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                            <path d="M9 18l6-6-6-6"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 日志详情弹窗 -->
+    <div class="modal" id="logDetailModal">
+        <div class="modal-dialog modal-large">
+            <div class="modal-header">
+                <h3 class="modal-title">
+                    日志详情 - <span id="detailLogId"></span>
+                </h3>
+                <button class="modal-close" id="closeDetailModal">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <!-- Tab 切换 -->
+                <div class="detail-tabs">
+                    <button class="detail-tab active" data-tab="basic">基本信息</button>
+                    <button class="detail-tab" data-tab="operation">操作详情</button>
+                    <button class="detail-tab" data-tab="result">执行结果</button>
+                    <button class="detail-tab" data-tab="relation">关联信息</button>
+                </div>
+
+                <!-- Tab 内容 -->
+                <div class="detail-content">
+                    <!-- 基本信息 -->
+                    <div class="detail-panel active" id="basicPanel">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <label class="detail-label">日志ID</label>
+                                <div class="detail-value" id="basic_logId"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">操作时间</label>
+                                <div class="detail-value" id="basic_time"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">操作分类</label>
+                                <div class="detail-value" id="basic_category"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">操作类型</label>
+                                <div class="detail-value" id="basic_type"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">操作用户</label>
+                                <div class="detail-value" id="basic_operator"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">用户角色</label>
+                                <div class="detail-value" id="basic_role"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">操作终端</label>
+                                <div class="detail-value" id="basic_terminal"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">IP地址</label>
+                                <div class="detail-value" id="basic_ip"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">会话ID</label>
+                                <div class="detail-value" id="basic_session"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 操作详情 -->
+                    <div class="detail-panel" id="operationPanel">
+                        <div class="detail-section">
+                            <h3 class="detail-section-title">对象信息</h3>
+                            <div class="detail-grid">
+                                <div class="detail-item">
+                                    <label class="detail-label">操作对象</label>
+                                    <div class="detail-value" id="op_target"></div>
+                                </div>
+                                <div class="detail-item">
+                                    <label class="detail-label">设备类型</label>
+                                    <div class="detail-value" id="op_deviceType"></div>
+                                </div>
+                                <div class="detail-item">
+                                    <label class="detail-label">所属站点</label>
+                                    <div class="detail-value" id="op_station"></div>
+                                </div>
+                                <div class="detail-item">
+                                    <label class="detail-label">Modbus地址</label>
+                                    <div class="detail-value" id="op_modbusAddr"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3 class="detail-section-title">操作内容</h3>
+                            <div class="detail-item">
+                                <label class="detail-label">操作描述</label>
+                                <div class="detail-value" id="op_content"></div>
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3 class="detail-section-title">参数变更</h3>
+                            <div class="parameter-compare" id="parameterCompare">
+                                <!-- 动态生成参数对比 -->
+                            </div>
+                        </div>
+
+                        <div class="detail-section">
+                            <h3 class="detail-section-title">下发参数</h3>
+                            <div class="detail-grid" id="commandParams">
+                                <!-- 动态生成命令参数 -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 执行结果 -->
+                    <div class="detail-panel" id="resultPanel">
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <label class="detail-label">执行状态</label>
+                                <div class="detail-value" id="result_status"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">响应时间</label>
+                                <div class="detail-value" id="result_responseTime"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">设备反馈</label>
+                                <div class="detail-value" id="result_feedback"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">实际效果</label>
+                                <div class="detail-value" id="result_effect"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">影响范围</label>
+                                <div class="detail-value" id="result_impact"></div>
+                            </div>
+                            <div class="detail-item">
+                                <label class="detail-label">二次确认</label>
+                                <div class="detail-value" id="result_verification"></div>
+                            </div>
+                        </div>
+                        <div class="detail-section" id="errorSection" style="display: none;">
+                            <h3 class="detail-section-title">失败原因</h3>
+                            <div class="detail-item">
+                                <div class="detail-value error-message" id="result_errorMsg"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 关联信息 -->
+                    <div class="detail-panel" id="relationPanel">
+                        <div class="relation-section" id="strategyRelation">
+                            <h3 class="relation-title">
+                                <span class="relation-icon">📋</span>
+                                关联策略
+                            </h3>
+                            <div class="relation-content" id="strategyContent">
+                                <div class="no-data">暂无关联策略</div>
+                            </div>
+                        </div>
+
+                        <div class="relation-section" id="alarmRelation">
+                            <h3 class="relation-title">
+                                <span class="relation-icon">⚠️</span>
+                                关联告警
+                            </h3>
+                            <div class="relation-content" id="alarmContent">
+                                <div class="no-data">暂无关联告警</div>
+                            </div>
+                        </div>
+
+                        <div class="relation-section" id="workOrderRelation">
+                            <h3 class="relation-title">
+                                <span class="relation-icon">🔧</span>
+                                关联工单
+                            </h3>
+                            <div class="relation-content" id="workOrderContent">
+                                <div class="no-data">暂无关联工单</div>
+                            </div>
+                        </div>
+
+                        <div class="relation-section" id="remarkSection">
+                            <h3 class="relation-title">
+                                <span class="relation-icon">💬</span>
+                                操作备注
+                            </h3>
+                            <div class="relation-content">
+                                <div class="detail-value" id="remarkContent"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/log-management.js"></script>
+</body>
+</html>

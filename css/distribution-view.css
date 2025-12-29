@@ -1,0 +1,530 @@
+/* ==================== 配电视图专用样式 ==================== */
+
+/* 返回按钮 */
+.btn-back {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 6px;
+    transition: var(--transition-base);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-back:hover {
+    background: var(--bg-hover);
+    color: var(--primary-color);
+}
+
+.btn-back svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2;
+}
+
+/* 配电图容器 */
+.distribution-container {
+    background: var(--bg-primary);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(100, 181, 246, 0.08);
+    border: 1px solid #e3f2fd;
+    overflow: auto;
+}
+
+/* SVG配电图 */
+.distribution-svg {
+    width: 100%;
+    height: auto;
+    min-height: 600px;
+}
+
+/* ==================== SVG元素样式 ==================== */
+
+/* 标题 */
+.diagram-title {
+    font-size: 24px;
+    font-weight: 700;
+    fill: #FFC107;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 面板背景 */
+.panel-bg {
+    fill: #1E1E1E;
+    stroke: #64b5f6;
+    stroke-width: 2;
+}
+
+/* 面板标题 */
+.panel-title {
+    font-size: 14px;
+    font-weight: 600;
+    fill: #64b5f6;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 气象数据标签 */
+.weather-label {
+    font-size: 13px;
+    fill: #90caf9;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 气象数据值 */
+.weather-value {
+    font-size: 13px;
+    font-weight: 600;
+    fill: #ffffff;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* 组串标签 */
+.string-label {
+    font-size: 14px;
+    font-weight: 600;
+    fill: #FFC107;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 组串规格 */
+.string-spec {
+    font-size: 12px;
+    fill: #ffffff;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 组串功率 */
+.string-power {
+    font-size: 12px;
+    font-weight: 600;
+    fill: #FFC107;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 太阳能板 */
+.solar-panel {
+    fill: url(#solarGradient);
+    stroke: #0277BD;
+    stroke-width: 2;
+}
+
+/* 太阳能板线条 */
+.panel-line {
+    stroke: #ffffff;
+    stroke-width: 1;
+    opacity: 0.3;
+}
+
+/* 连接线 */
+.connection-line {
+    stroke: #FFC107;
+    stroke-width: 3;
+    fill: none;
+}
+
+/* 加粗连接线 */
+.thick-line {
+    stroke-width: 5;
+}
+
+/* 电流动画 */
+.power-flow {
+    stroke-dasharray: 10, 5;
+    animation: flowAnimation 2s linear infinite;
+}
+
+@keyframes flowAnimation {
+    0% {
+        stroke-dashoffset: 0;
+    }
+    100% {
+        stroke-dashoffset: 15;
+    }
+}
+
+/* 逆变器背景 */
+.inverter-bg {
+    fill: #2C2C2C;
+    stroke: #FFC107;
+    stroke-width: 2;
+}
+
+/* 逆变器标签 */
+.inverter-label {
+    font-size: 14px;
+    font-weight: 600;
+    fill: #FFC107;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 逆变器图标 */
+.inverter-icon {
+    fill: #1E1E1E;
+    stroke: #64b5f6;
+    stroke-width: 2;
+}
+
+/* 逆变器图标文本 */
+.inverter-icon-text {
+    font-size: 20px;
+    font-weight: 700;
+    fill: #64b5f6;
+    font-family: Arial, sans-serif;
+}
+
+/* 数据标签 */
+.data-label {
+    font-size: 11px;
+    fill: #90caf9;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 数据值 */
+.data-value {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #ffffff;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* 总线数据标签 */
+.bus-label {
+    font-size: 11px;
+    fill: #90caf9;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 总线数值 */
+.bus-value {
+    font-size: 11px;
+    font-weight: 700;
+    fill: #4FC3F7;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* 三相数据标签 */
+.phase-label {
+    font-size: 11px;
+    fill: #90caf9;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 三相数据值 */
+.phase-value {
+    font-size: 11px;
+    font-weight: 700;
+    fill: #FFD54F;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* 功率数据标签 */
+.power-label {
+    font-size: 11px;
+    fill: #90caf9;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 功率数据值 */
+.power-value {
+    font-size: 11px;
+    font-weight: 600;
+    fill: #ffffff;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* 高亮功率值 (有功功率) */
+.power-value-highlight {
+    font-size: 12px;
+    font-weight: 700;
+    fill: #4CAF50;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* 功率标签 */
+.bus-power {
+    font-size: 11px;
+    fill: #FFC107;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 功率值 */
+.bus-power-value {
+    font-size: 13px;
+    font-weight: 700;
+    fill: #FF5722;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* 汇流箱图标 */
+.junction-icon {
+    fill: #FFC107;
+    stroke: #FF5722;
+    stroke-width: 2;
+}
+
+/* 汇流箱图标文本 */
+.junction-icon-text {
+    font-size: 24px;
+    fill: #1E1E1E;
+    font-family: Arial, sans-serif;
+}
+
+/* 汇流箱标签 */
+.junction-label {
+    font-size: 12px;
+    fill: #FFC107;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 功率标签 */
+.power-label {
+    font-size: 11px;
+    fill: #90caf9;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 高亮功率标签 */
+.power-highlight {
+    fill: #FFC107;
+    font-weight: 600;
+}
+
+/* 并网柜图标 */
+.cabinet-icon {
+    fill: #1E1E1E;
+    stroke: #FFC107;
+    stroke-width: 2;
+}
+
+/* 并网柜图标文本 */
+.cabinet-icon-text {
+    font-size: 28px;
+    fill: #FFC107;
+    font-family: Arial, sans-serif;
+}
+
+/* 并网柜标签 */
+.cabinet-label {
+    font-size: 12px;
+    fill: #FFC107;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 电网杆 */
+.grid-pole {
+    stroke: #FFC107;
+    stroke-width: 4;
+}
+
+/* 电网线 */
+.grid-line {
+    stroke: #FFC107;
+    stroke-width: 2;
+}
+
+/* 电网标签 */
+.grid-label {
+    font-size: 12px;
+    fill: #FFC107;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 信息框 */
+.info-box {
+    fill: #FF5722;
+    stroke: #D32F2F;
+    stroke-width: 2;
+}
+
+/* 信息标题 */
+.info-title {
+    font-size: 12px;
+    font-weight: 600;
+    fill: #ffffff;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 信息文本 */
+.info-text {
+    font-size: 10px;
+    fill: #ffffff;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 总功率标签 */
+.total-power-label {
+    font-size: 11px;
+    fill: #FFC107;
+    font-family: 'Microsoft YaHei', sans-serif;
+}
+
+/* 总功率值 */
+.total-power-value {
+    font-size: 14px;
+    font-weight: 700;
+    fill: #FF5722;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* ==================== 响应式设计 ==================== */
+
+@media (max-width: 1400px) {
+    .distribution-container {
+        padding: 20px;
+    }
+
+    .distribution-svg {
+        min-height: 500px;
+    }
+}
+
+@media (max-width: 992px) {
+    .distribution-container {
+        padding: 15px;
+    }
+
+    .distribution-svg {
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 768px) {
+    .content-area {
+        padding: 15px;
+    }
+
+    .distribution-container {
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+    .distribution-svg {
+        min-height: 350px;
+    }
+
+    .btn-back {
+        margin-right: 8px;
+    }
+
+    .page-title {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 576px) {
+    .distribution-container {
+        padding: 8px;
+    }
+
+    .distribution-svg {
+        min-height: 300px;
+    }
+
+    .page-title {
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 200px;
+    }
+}
+
+/* ==================== 打印样式 ==================== */
+
+@media print {
+    .sidebar,
+    .topbar,
+    .btn-back {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .distribution-container {
+        box-shadow: none;
+        border: 1px solid #000;
+        page-break-inside: avoid;
+    }
+
+    .distribution-svg {
+        max-width: 100%;
+    }
+}
+
+/* ==================== 暗色背景优化 ==================== */
+
+.distribution-svg {
+    background: #000000;
+    border-radius: 8px;
+}
+
+/* ==================== 悬停效果 ==================== */
+
+.string-group:hover .solar-panel {
+    filter: brightness(1.2);
+    transition: filter 0.3s ease;
+}
+
+.inverter:hover .inverter-bg {
+    filter: brightness(1.1);
+    transition: filter 0.3s ease;
+}
+
+.junction-box:hover .junction-icon,
+.grid-cabinet:hover .cabinet-icon {
+    filter: drop-shadow(0 0 10px rgba(255, 193, 7, 0.6));
+    transition: filter 0.3s ease;
+}
+
+/* ==================== 数据更新动画 ==================== */
+
+@keyframes dataUpdate {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.data-value.updating,
+.weather-value.updating,
+.bus-power-value.updating {
+    animation: dataUpdate 0.6s ease-in-out;
+}
+
+/* ==================== 警告状态 ==================== */
+
+.inverter-bg.warning {
+    stroke: #FF5722;
+    animation: warningPulse 2s ease-in-out infinite;
+}
+
+@keyframes warningPulse {
+    0%, 100% {
+        stroke-opacity: 1;
+    }
+    50% {
+        stroke-opacity: 0.5;
+    }
+}
+
+/* ==================== 离线状态 ==================== */
+
+.string-group.offline .solar-panel,
+.inverter.offline .inverter-bg {
+    opacity: 0.3;
+    filter: grayscale(100%);
+}
+
+.string-group.offline .connection-line,
+.inverter.offline .connection-line {
+    stroke: #666666;
+    animation: none;
+}
